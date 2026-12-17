@@ -13,6 +13,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HeroScene } from "@/components/HeroScene";
+import { AboutManifesto, AboutMark } from "@/components/AboutMark";
 import { ServicesShowcase } from "@/components/ServicesShowcase";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
 import projectStyles from "@/components/ProjectExplorer.module.css";
@@ -147,15 +148,7 @@ export default function Home() {
             <span className="small-note">MADRID, ESPAÑA</span>
           </div>
           <div className="about-grid">
-            <div className="about-mark" aria-hidden="true">
-              <img
-                src="/brand/solvex-symbol.svg"
-                alt=""
-                width={572}
-                height={488}
-              />
-              <span>INDEPENDENT BY NATURE.</span>
-            </div>
+            <AboutMark />
             <div>
               <h2 id="about-title">
                 Mucho más
@@ -168,17 +161,22 @@ export default function Home() {
               <p className="about-partner">{copy.about.partner}</p>
             </div>
           </div>
-          <div className="manifesto">
+          <AboutManifesto>
             {copy.about.manifesto.map((line, i) => {
               const Icon = manifestoIcons[i];
               return (
                 <span key={line}>
                   <Icon className="manifesto-dot" size={23} strokeWidth={1.5} />
-                  {line}
+                  <span className="manifesto-phrase" lang="en">
+                    {line}
+                    <span className="manifesto-glow" aria-hidden="true">
+                      {line}
+                    </span>
+                  </span>
                 </span>
               );
             })}
-          </div>
+          </AboutManifesto>
         </section>
         <section
           className="process-section section"
