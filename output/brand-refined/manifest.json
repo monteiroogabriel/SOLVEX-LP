@@ -1,0 +1,74 @@
+[
+  {
+    "master": "solvex-logo.svg",
+    "svg": "Solvex_Logo_Principal.svg",
+    "png": "Solvex_Logo_Principal.png",
+    "width": 3200,
+    "height": 961,
+    "alpha": true
+  },
+  {
+    "master": "solvex-logo-white.svg",
+    "svg": "Solvex_Logo_Monocromatico_Branco.svg",
+    "png": "Solvex_Logo_Monocromatico_Branco.png",
+    "width": 3200,
+    "height": 961,
+    "alpha": true
+  },
+  {
+    "master": "solvex-logo-black.svg",
+    "svg": "Solvex_Logo_Monocromatico_Preto.svg",
+    "png": "Solvex_Logo_Monocromatico_Preto.png",
+    "width": 3200,
+    "height": 961,
+    "alpha": true
+  },
+  {
+    "master": "solvex-symbol.svg",
+    "svg": "Solvex_Simbolo_Verde.svg",
+    "png": "Solvex_Simbolo_Verde.png",
+    "width": 1600,
+    "height": 1365,
+    "alpha": true
+  },
+  {
+    "master": "solvex-symbol-white.svg",
+    "svg": "Solvex_Simbolo_Branco.svg",
+    "png": "Solvex_Simbolo_Branco.png",
+    "width": 1600,
+    "height": 1365,
+    "alpha": true
+  },
+  {
+    "master": "solvex-symbol-black.svg",
+    "svg": "Solvex_Simbolo_Preto.svg",
+    "png": "Solvex_Simbolo_Preto.png",
+    "width": 1600,
+    "height": 1365,
+    "alpha": true
+  },
+  {
+    "master": "solvex-wordmark.svg",
+    "svg": "Solvex_Wordmark_Verde.svg",
+    "png": "Solvex_Wordmark_Verde.png",
+    "width": 2400,
+    "height": 510,
+    "alpha": true
+  },
+  {
+    "master": "solvex-wordmark-white.svg",
+    "svg": "Solvex_Wordmark_Branco.svg",
+    "png": "Solvex_Wordmark_Branco.png",
+    "width": 2400,
+    "height": 510,
+    "alpha": true
+  },
+  {
+    "master": "solvex-wordmark-black.svg",
+    "svg": "Solvex_Wordmark_Preto.svg",
+    "png": "Solvex_Wordmark_Preto.png",
+    "width": 2400,
+    "height": 510,
+    "alpha": true
+  }
+]

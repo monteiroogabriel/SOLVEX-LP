@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T21:23:02.318470+00:00",
+  "title": "Design System: Solvex",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "role": "primary",
+        "displayName": "Verde ácido Solvex",
+        "canonical": "#DAFF36",
+        "tonalRamp": [
+          "oklch(15% 0.0421 120.20)",
+          "oklch(26% 0.0948 120.20)",
+          "oklch(38% 0.1579 120.20)",
+          "oklch(49% 0.2106 120.20)",
+          "oklch(61% 0.2106 120.20)",
+          "oklch(72% 0.1579 120.20)",
+          "oklch(84% 0.0948 120.20)",
+          "oklch(95% 0.0316 120.20)"
+        ]
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Preto Solvex",
+        "canonical": "#0A0A0A",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco Solvex",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Grafite Solvex",
+        "canonical": "#1E1E1E",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "olive": {
+        "role": "secondary",
+        "displayName": "Oliva Solvex",
+        "canonical": "#5B6B42",
+        "tonalRamp": [
+          "oklch(15% 0.0128 125.96)",
+          "oklch(26% 0.0289 125.96)",
+          "oklch(38% 0.0482 125.96)",
+          "oklch(49% 0.0642 125.96)",
+          "oklch(61% 0.0642 125.96)",
+          "oklch(72% 0.0482 125.96)",
+          "oklch(84% 0.0289 125.96)",
+          "oklch(95% 0.0096 125.96)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Cinza oliva",
+        "canonical": "#A3A59B",
+        "tonalRamp": [
+          "oklch(15% 0.0029 115.95)",
+          "oklch(26% 0.0065 115.95)",
+          "oklch(38% 0.0108 115.95)",
+          "oklch(49% 0.0144 115.95)",
+          "oklch(61% 0.0144 115.95)",
+          "oklch(72% 0.0108 115.95)",
+          "oklch(84% 0.0065 115.95)",
+          "oklch(95% 0.0022 115.95)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Linha translúcida",
+        "canonical": "#FFFFFF24",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "lime-hover": {
+        "role": "primary",
+        "displayName": "Verde de hover",
+        "canonical": "#E5FF75",
+        "tonalRamp": [
+          "oklch(15% 0.0331 118.54)",
+          "oklch(26% 0.0744 118.54)",
+          "oklch(38% 0.1240 118.54)",
+          "oklch(49% 0.1653 118.54)",
+          "oklch(61% 0.1653 118.54)",
+          "oklch(72% 0.1240 118.54)",
+          "oklch(84% 0.0744 118.54)",
+          "oklch(95% 0.0248 118.54)"
+        ]
+      },
+      "lime-disabled": {
+        "role": "primary",
+        "displayName": "Verde indisponível",
+        "canonical": "#485324",
+        "tonalRamp": [
+          "oklch(15% 0.0141 120.44)",
+          "oklch(26% 0.0318 120.44)",
+          "oklch(38% 0.0530 120.44)",
+          "oklch(49% 0.0707 120.44)",
+          "oklch(61% 0.0707 120.44)",
+          "oklch(72% 0.0530 120.44)",
+          "oklch(84% 0.0318 120.44)",
+          "oklch(95% 0.0106 120.44)"
+        ]
+      },
+      "disabled-text": {
+        "role": "neutral",
+        "displayName": "Texto indisponível",
+        "canonical": "#D4DFB0",
+        "tonalRamp": [
+          "oklch(15% 0.0127 118.41)",
+          "oklch(26% 0.0285 118.41)",
+          "oklch(38% 0.0475 118.41)",
+          "oklch(49% 0.0634 118.41)",
+          "oklch(61% 0.0634 118.41)",
+          "oklch(72% 0.0475 118.41)",
+          "oklch(84% 0.0285 118.41)",
+          "oklch(95% 0.0095 118.41)"
+        ]
+      },
+      "process-bg": {
+        "role": "neutral",
+        "displayName": "Preto orgânico",
+        "canonical": "#141511",
+        "tonalRamp": [
+          "oklch(15% 0.0016 118.56)",
+          "oklch(26% 0.0036 118.56)",
+          "oklch(38% 0.0060 118.56)",
+          "oklch(49% 0.0080 118.56)",
+          "oklch(61% 0.0080 118.56)",
+          "oklch(72% 0.0060 118.56)",
+          "oklch(84% 0.0036 118.56)",
+          "oklch(95% 0.0012 118.56)"
+        ]
+      },
+      "ecosystem-bg": {
+        "role": "neutral",
+        "displayName": "Oliva profundo",
+        "canonical": "#1B2012",
+        "tonalRamp": [
+          "oklch(15% 0.0053 124.39)",
+          "oklch(26% 0.0119 124.39)",
+          "oklch(38% 0.0199 124.39)",
+          "oklch(49% 0.0265 124.39)",
+          "oklch(61% 0.0265 124.39)",
+          "oklch(72% 0.0199 124.39)",
+          "oklch(84% 0.0119 124.39)",
+          "oklch(95% 0.0040 124.39)"
+        ]
+      },
+      "project-bg": {
+        "role": "neutral",
+        "displayName": "Papel do projeto",
+        "canonical": "#D6D8CB",
+        "tonalRamp": [
+          "oklch(15% 0.0035 113.86)",
+          "oklch(26% 0.0080 113.86)",
+          "oklch(38% 0.0133 113.86)",
+          "oklch(49% 0.0177 113.86)",
+          "oklch(61% 0.0177 113.86)",
+          "oklch(72% 0.0133 113.86)",
+          "oklch(84% 0.0080 113.86)",
+          "oklch(95% 0.0027 113.86)"
+        ]
+      },
+      "project-ink": {
+        "role": "neutral",
+        "displayName": "Tinta do projeto",
+        "canonical": "#172117",
+        "tonalRamp": [
+          "oklch(15% 0.0047 144.77)",
+          "oklch(26% 0.0107 144.77)",
+          "oklch(38% 0.0178 144.77)",
+          "oklch(49% 0.0237 144.77)",
+          "oklch(61% 0.0237 144.77)",
+          "oklch(72% 0.0178 144.77)",
+          "oklch(84% 0.0107 144.77)",
+          "oklch(95% 0.0036 144.77)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Aviso de erro",
+        "canonical": "#FFB4A1",
+        "tonalRamp": [
+          "oklch(15% 0.0184 34.77)",
+          "oklch(26% 0.0415 34.77)",
+          "oklch(38% 0.0691 34.77)",
+          "oklch(49% 0.0921 34.77)",
+          "oklch(61% 0.0921 34.77)",
+          "oklch(72% 0.0691 34.77)",
+          "oklch(84% 0.0415 34.77)",
+          "oklch(95% 0.0138 34.77)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Assinatura hero em três linhas."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção fluidos."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Metadata dos projetos; variantes locais documentadas."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrente e descrições."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrows e pequenas notas em caixa alta."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Ações principais em Inter 600."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "Campos de entrada de 16px no desktop e celular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "project-screen",
+        "value": "-20px 24px 60px #25352445",
+        "purpose": "Captura real suspensa na capa do case."
+      },
+      {
+        "name": "mobile-menu",
+        "value": "0 20px 35px #0005",
+        "purpose": "Separar o painel móvel aberto do conteúdo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hero-enter",
+        "value": "0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrada de título, descrição e ações; delays 0, .08s e .14s."
+      },
+      {
+        "name": "project-screen",
+        "value": "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Alterar perspectiva da captura no hover."
+      },
+      {
+        "name": "button-feedback",
+        "value": "background 0.2s, transform 0.25s, border-color 0.2s",
+        "purpose": "Feedback das ações em pílula."
+      },
+      {
+        "name": "signature-pointer",
+        "value": "rotation damping 0.14; convergence threshold 0.00025; requestAnimationFrame on demand",
+        "purpose": "Desenho inicial, ponteiro, resize e retorno à visibilidade; zero RAF idle, offscreen, oculto ou pausado; sem rotação por touch."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration: 0.01ms; animation-iteration-count: 1; transition-duration: 0.01ms; scroll-behavior: auto",
+        "purpose": "CSS reduz movimento; HeroScene preserva o render real do modelo 3D em até 2048px, sem inicializar WebGL."
+      },
+      {
+        "name": "signature-float",
+        "value": "hero-float 5s ease-in-out infinite alternate; translateY(-4px) to translateY(4px)",
+        "purpose": "Flutuação CSS do canvas e poster, pausada por controle, offscreen e movimento reduzido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min",
+        "value": "1600px"
+      },
+      {
+        "name": "tablet-max",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "760px"
+      },
+      {
+        "name": "compact-max",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA principal; o estado disabled também documenta a indisponibilidade do envio.",
+      "html": "<button class=\"ds-button\">Hablemos <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:28px;min-height:51px;box-sizing:border-box;background:var(--lime, #DAFF36);color:var(--black, #0A0A0A);padding:14px 24px;border:1px solid var(--lime, #DAFF36);border-radius:100px;font-family:var(--font-body, Inter),sans-serif;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer;transition:background .2s,transform .25s,border-color .2s}.ds-button svg{transition:transform .25s}.ds-button:hover{background:#E5FF75;border-color:#E5FF75}.ds-button:hover svg{transform:translate(2px,-2px)}.ds-button:focus-visible{outline:2px solid var(--lime, #DAFF36);outline-offset:6px;}.ds-button:active{transform:scale(.97)}.ds-button:disabled{background:#485324;color:#D4DFB0;border-color:#485324;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button,.ds-button svg{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Ação compacta do cabeçalho.",
+      "html": "<button class=\"ds-button ds-small\">Hablemos <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:28px;min-height:51px;box-sizing:border-box;background:var(--lime, #DAFF36);color:var(--black, #0A0A0A);padding:14px 24px;border:1px solid var(--lime, #DAFF36);border-radius:100px;font-family:var(--font-body, Inter),sans-serif;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer;transition:background .2s,transform .25s,border-color .2s}.ds-button svg{transition:transform .25s}.ds-button:hover{background:#E5FF75;border-color:#E5FF75}.ds-button:hover svg{transform:translate(2px,-2px)}.ds-button:focus-visible{outline:2px solid var(--lime, #DAFF36);outline-offset:6px;}.ds-button:active{transform:scale(.97)}.ds-button:disabled{background:#485324;color:#D4DFB0;border-color:#485324;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button,.ds-button svg{transition-duration:.01ms}}.ds-small{padding:10px 20px;min-height:41px;font-size:14px;gap:23px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Link secundário com seta; active não acrescenta estado customizado.",
+      "html": "<a class=\"ds-link\" href=\"#proyectos\">Explorar proyecto <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:14px;color:var(--white, #FFFFFF);font-family:var(--font-body, Inter),sans-serif;font-size:14px;font-weight:500;line-height:1.5;text-decoration:none}.ds-link svg{transition:transform .25s}.ds-link:hover{text-decoration:underline;text-underline-offset:5px}.ds-link:hover svg{transform:translate(3px,-3px)}.ds-link:focus-visible{outline:2px solid var(--lime, #DAFF36);outline-offset:6px;}.ds-link:active{color:inherit}@media(prefers-reduced-motion:reduce){.ds-link svg{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Desktop Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Links do cabeçalho em 14px; o logo SVG fiel ao kit é preservado na aplicação.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navegación principal\"><a class=\"ds-nav-link\" href=\"#proyectos\">Proyectos</a><a class=\"ds-nav-link\" href=\"#servicios\">Servicios</a><a class=\"ds-nav-link\" href=\"#nosotros\">Nosotros</a></nav>",
+      "css": ".ds-nav{display:flex;gap:33px;align-items:center;font-family:var(--font-body, Inter),sans-serif;}.ds-nav-link{position:relative;font-size:14px;color:#C7C9C0;text-decoration:none;transition:color .2s}.ds-nav-link::after{content:\"\";position:absolute;bottom:-9px;left:0;right:0;height:1px;background:var(--lime,#DAFF36);transform:scaleX(0);transform-origin:left;transition:transform .2s}.ds-nav-link:hover{color:var(--lime,#DAFF36)}.ds-nav-link:hover::after{transform:scaleX(1)}.ds-nav-link:focus-visible{outline:2px solid var(--lime, #DAFF36);outline-offset:6px;}.ds-nav-link:active{color:var(--lime,#DAFF36)}@media(prefers-reduced-motion:reduce){.ds-nav-link,.ds-nav-link::after{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Project Chip",
+      "kind": "chip",
+      "refersTo": "project-chip",
+      "description": "Metadata informativa sem interação; não recebe foco ou estados de botão.",
+      "html": "<span class=\"ds-chip\">Web Application</span>",
+      "css": ".ds-chip{display:inline-block;font-family:var(--font-body, Inter),sans-serif;font-size:11px;line-height:1.6;border:1px solid var(--line,#FFFFFF24);border-radius:100px;padding:6px 11px;color:#C5C7BE;white-space:nowrap}"
+    },
+    {
+      "name": "Contact Input",
+      "kind": "input",
+      "refersTo": "contact-input",
+      "description": "Campo nativo de 16px, rótulo 12px, linha inferior e foco visível; erro é comunicado no status do formulário.",
+      "html": "<label class=\"ds-label\">Nombre <span class=\"ds-required\">*</span><input class=\"ds-input\" name=\"name\" autocomplete=\"name\" placeholder=\"Tu nombre\" required minlength=\"2\" maxlength=\"100\"></label>",
+      "css": ".ds-label{display:block;font-family:var(--font-body, Inter),sans-serif;font-size:12px;color:#C1C6B5;line-height:1.5}.ds-required{color:#828A72}.ds-input{box-sizing:border-box;display:block;width:100%;border:0;border-bottom:1px solid #FFFFFF35;background:transparent;border-radius:0;color:var(--white,#FFFFFF);padding:13px 0;font-family:var(--font-body, Inter),sans-serif;font-size:16px;line-height:1.7;caret-color:var(--lime,#DAFF36);transition:border-color .2s}.ds-input::placeholder{color:#949B88;opacity:1}.ds-input:hover{border-bottom-color:#DAFF3670}.ds-input:focus-visible{outline:2px solid var(--lime, #DAFF36);outline-offset:6px;outline-offset:4px}.ds-input:active{background:transparent}@media(max-width:760px){.ds-input{font-size:16px}}@media(prefers-reduced-motion:reduce){.ds-input{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Services Accordion",
+      "kind": "custom",
+      "refersTo": "service-row",
+      "description": "Details/summary nativo sobre verde; aberto inverte o expansor.",
+      "html": "<details class=\"ds-service\" name=\"ds-services\"><summary class=\"ds-summary\"><span class=\"ds-number\">01</span><h3 class=\"ds-service-title\">Web Development</h3><span class=\"ds-expand\"><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span></summary><p class=\"ds-service-body\">Páginas web y landing pages.</p></details>",
+      "css": ".ds-service{background:var(--lime,#DAFF36);color:var(--black,#0A0A0A);border-block:1px solid #0A0A0A45;font-family:var(--font-body, Inter),sans-serif;}.ds-summary{list-style:none;display:flex;align-items:center;min-height:115px;cursor:pointer;gap:27px}.ds-summary::-webkit-details-marker{display:none}.ds-number{width:38px;font-size:12px;color:#394412}.ds-service-title{margin:0;font-family:var(--font-display,\"Space Grotesk\"),sans-serif;font-size:clamp(28px,3vw,44px);font-weight:500;line-height:1.06;letter-spacing:-.035em}.ds-expand{margin-left:auto;border:1px solid #0A0A0A50;width:36px;height:36px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;transition:background .2s}.ds-summary:hover .ds-expand{background:#0A0A0A1C}.ds-summary:focus-visible{outline:2px solid #0A0A0A;outline-offset:6px}.ds-summary:active{color:#0A0A0A}.ds-service[open] .ds-expand{background:#0A0A0A;color:#DAFF36;border-color:#0A0A0A}.ds-service[open] .ds-expand svg{transform:rotate(45deg)}.ds-service-body{margin:0;padding:0 0 34px 123px;color:#2F390C;font-size:15px;line-height:1.8}@media(max-width:760px){.ds-summary{min-height:89px;gap:12px}.ds-service-title{font-size:26px}.ds-number{width:18px}.ds-service-body{padding:0 0 28px;font-size:14px}}@media(prefers-reduced-motion:reduce){.ds-expand{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Project List Entry",
+      "kind": "card",
+      "refersTo": "project-entry",
+      "description": "Espécime do conteúdo textual real da entrada de listagem; a coluna de captura raster permanece na aplicação.",
+      "html": "<article class=\"ds-project\"><div><p class=\"ds-project-credit\">Proyecto para cliente</p><h2 class=\"ds-project-title\">HUB da Fé</h2><p class=\"ds-project-description\">Una plataforma digital que conecta comunidades con profesionales y proveedores de servicios, facilitando la búsqueda, el contacto y la gestión de solicitudes desde un único lugar.</p><a class=\"ds-button\" href=\"/proyectos/hub-da-fe\">Explorar proyecto <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div></article>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:28px;min-height:51px;box-sizing:border-box;background:var(--lime, #DAFF36);color:var(--black, #0A0A0A);padding:14px 24px;border:1px solid var(--lime, #DAFF36);border-radius:100px;font-family:var(--font-body, Inter),sans-serif;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer;transition:background .2s,transform .25s,border-color .2s}.ds-button svg{transition:transform .25s}.ds-button:hover{background:#E5FF75;border-color:#E5FF75}.ds-button:hover svg{transform:translate(2px,-2px)}.ds-button:focus-visible{outline:2px solid var(--lime, #DAFF36);outline-offset:6px;}.ds-button:active{transform:scale(.97)}.ds-button:disabled{background:#485324;color:#D4DFB0;border-color:#485324;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button,.ds-button svg{transition-duration:.01ms}}.ds-project{padding:45px 0;border-block:1px solid var(--line,#FFFFFF24);color:var(--white,#FFFFFF);font-family:var(--font-body,Inter),sans-serif}.ds-project-title{font-family:var(--font-display,\"Space Grotesk\"),sans-serif;font-size:45px;font-weight:500;line-height:1.06;letter-spacing:-.045em;margin:0 0 16px}.ds-project-credit{font-size:10px;font-weight:500;line-height:1.5;letter-spacing:.14em;text-transform:uppercase}.ds-project-description{color:var(--muted,#A3A59B);font-size:14px;line-height:1.6;margin:0 0 24px}.ds-project .ds-button{text-decoration:none}@media(max-width:760px){.ds-project{padding:25px 0}.ds-project-title{font-size:35px}}"
+    },
+    {
+      "name": "Motion Control",
+      "kind": "button",
+      "refersTo": "motion-toggle",
+      "description": "Controle de 11px da assinatura 3D sob demanda; pausa o movimento, mantendo o render estático real como alternativa.",
+      "html": "<button class=\"ds-motion\" aria-label=\"Pausar animación\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M6 4h4v16H6zM14 4h4v16h-4z\"/></svg><span>Pausar movimiento</span></button>",
+      "css": ".ds-motion{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #FFFFFF20;background:transparent;color:#929B7F;border-radius:100px;padding:8px 11px;font-family:var(--font-body, Inter),sans-serif;font-size:11px;line-height:1.2;letter-spacing:.03em;cursor:pointer}.ds-motion:hover{color:var(--lime,#DAFF36);border-color:#DAFF3660}.ds-motion:focus-visible{outline:2px solid var(--lime, #DAFF36);outline-offset:6px;}.ds-motion:active{background:transparent}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A marca em construção",
+    "overview": "A identidade vem do kit oficial Solvex Brand Kit V1.0 fornecido pelo usuário no Google Drive: Tipografia_e_cores.txt, Design_tokens.css e Solvex_Identidade_Aprovada.webp. O sistema combina preto profundo, verde ácido, tipos geométricos e superfícies amplas. A direção existente é técnica, direta e precisa: a capacidade aparece na marca e no trabalho real. “A marca em construção” é uma descrição editorial dessa direção aprovada, não uma identidade alternativa.\n\nO símbolo oficial é a assinatura: logo e símbolo usam SVGs com paths reconstruídos com fidelidade ao kit; os originais permanecem preservados em `.reference/`. Os contornos reais da marca geram as duas formas extrudidas em Three.js. O HTML inicial já entrega um render real desse mesmo modelo em até 2048px, preservando a aparência antes do WebGL e com movimento reduzido. O HTML 3d-jack informa escala, interação e apresentação; suas imagens, identidade e projetos não são reutilizados. A profundidade fica concentrada no símbolo e na captura do case, enquanto o restante usa linhas finas e diferenças de tom. Modo da superfície principal: Persuade.\n\nFontes de evidência: src/app/globals.css, src/app/layout.tsx, src/lib/hero-model.ts, src/lib/hero-scene.ts, componentes e conteúdo atuais; PRODUCT.md e docs/superpowers/specs/2026-12-16-solvex-design.md registram o briefing. A procedência detalhada dos materiais está em [docs/asset-provenance.md](docs/asset-provenance.md).",
+    "keyCharacteristics": [
+      "Paleta oficial: preto, verde ácido, branco, grafite e oliva.",
+      "Space Grotesk em títulos; Inter em texto e controles.",
+      "Grandes planos, títulos compactos e divisórias de 1px.",
+      "Profundidade seletiva com símbolo oficial e captura real.",
+      "Interações acessíveis com alternativa estática e controle de movimento."
+    ],
+    "rules": [
+      {
+        "name": "The Official Mark Rule",
+        "body": "Usar os SVGs reconstruídos com fidelidade ao kit ou a extrusão dos contornos reais; preservar os originais e não reinterpretar a geometria da marca.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selective Depth Rule",
+        "body": "Reservar a profundidade expressiva para a marca e a apresentação de trabalhos; manter as demais superfícies legíveis por tom e divisórias.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar #DAFF36 sobre #0A0A0A para ações e ênfase, e texto #0A0A0A nos planos verdes.",
+      "Do preservar Space Grotesk 500 nos títulos e Inter no corpo; servir os WOFF2 latinos locais com font-display: swap.",
+      "Do usar os SVGs do logo e símbolo reconstruídos com fidelidade ao kit, preservando os originais e mantendo a procedência em docs/asset-provenance.md.",
+      "Do manter divisórias de 1px, ações em pílula de 100px e capas de 4px onde já aplicados.",
+      "Do fornecer foco visível de 2px e respeitar prefers-reduced-motion, pausa e render 3D estático.",
+      "Do apresentar capturas reais e estados de formulário em espanhol da Espanha, com disponibilidade explícita."
+    ],
+    "donts": [
+      "Don't criar uma identidade, paleta ou fonte alternativa ao kit oficial.",
+      "Don't redesenhar o símbolo com letras, ícones genéricos ou geometria aproximada.",
+      "Don't aplicar sombras e cartões repetidos em todas as seções; a profundidade é seletiva.",
+      "Don't trocar o raster de projeto por mockups de terceiros ou apresentar reservas como entregas.",
+      "Don't depender de animação para acessar conteúdo ou remover o contorno de foco.",
+      "Don't simular envio bem-sucedido, inventar depoimentos ou publicar textos jurídicos fictícios."
+    ]
+  }
+}

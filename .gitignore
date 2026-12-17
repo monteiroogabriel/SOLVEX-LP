@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.reference/
+.impeccable/review/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store

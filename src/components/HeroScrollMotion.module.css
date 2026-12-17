@@ -1,0 +1,42 @@
+.motion {
+  transform-origin: 50% 50%;
+  transform: translate3d(var(--hero-scroll-x, 0%), var(--hero-scroll-y, 0%), 0)
+    rotate(var(--hero-scroll-rotation, 0deg)) scale(var(--hero-scroll-scale, 1));
+  filter: blur(var(--hero-scroll-blur, 0px));
+  opacity: var(--hero-scroll-opacity, 1);
+}
+
+.motion[data-scroll-state="passing"],
+.motion[data-scroll-state="gone"] {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.motion[data-scroll-state="passing"] {
+  will-change: transform, opacity, filter;
+}
+
+.motion[data-scroll-state="gone"] {
+  visibility: hidden;
+}
+
+.motion[data-scroll-state="passing"] :global(.art-coordinate),
+.motion[data-scroll-state="passing"] :global(.motion-toggle) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 760px) {
+  .motion:global(.hero-art) {
+    /* Retain the original slightly translucent mobile framing. */
+    opacity: calc(var(--hero-scroll-opacity, 1) * 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion:global(.hero-art) {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+}
