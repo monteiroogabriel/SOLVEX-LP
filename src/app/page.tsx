@@ -2,9 +2,6 @@ import {
   ArrowUpRight,
   ArrowDown,
   Plus,
-  Layers3,
-  Workflow,
-  LifeBuoy,
   Gauge,
   Blocks,
   ShieldCheck,
@@ -16,20 +13,14 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HeroScene } from "@/components/HeroScene";
+import { ServicesShowcase } from "@/components/ServicesShowcase";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
 import projectStyles from "@/components/ProjectExplorer.module.css";
 import { ContactForm } from "@/components/ContactForm";
-import {
-  copy,
-  services,
-  processSteps,
-  principles,
-  pillars,
-} from "@/content/es";
+import { copy, processSteps, principles, pillars } from "@/content/es";
 import { publishedProjects } from "@/content/projects";
 import { contactReady, privacyUrl } from "@/lib/contact";
 export const dynamic = "force-dynamic";
-const serviceIcons = [Layers3, Workflow, LifeBuoy];
 const principleIcons = [Gauge, Blocks, ShieldCheck, Sparkles];
 const manifestoIcons = [ArrowUpRight, Plus, RefreshCw];
 const pillarIcons = [Globe2, Blocks, Link2, RefreshCw];
@@ -139,47 +130,7 @@ export default function Home() {
               </h2>
               <p>{copy.services.description}</p>
             </div>
-            <div className="services-list">
-              {services.map((service, i) => {
-                const Icon = serviceIcons[i];
-                return (
-                  <details
-                    key={service.id}
-                    className="service"
-                    name="services"
-                    open={i === 0}
-                  >
-                    <summary>
-                      <span className="service-number">0{i + 1}</span>
-                      <Icon
-                        className="service-icon"
-                        size={27}
-                        strokeWidth={1.4}
-                      />
-                      <h3>{service.name}</h3>
-                      <span className="service-expand">
-                        <Plus size={25} />
-                      </span>
-                    </summary>
-                    <div className="service-body">
-                      <p>{service.description}</p>
-                      <ul>
-                        {service.specialties.map((text) => (
-                          <li key={text}>{text}</li>
-                        ))}
-                      </ul>
-                      <a
-                        href={`/?servicio=${encodeURIComponent(service.inquiry)}#contacto`}
-                        className="service-link"
-                      >
-                        Hablemos de tu proyecto
-                        <ArrowUpRight size={20} />
-                      </a>
-                    </div>
-                  </details>
-                );
-              })}
-            </div>
+            <ServicesShowcase />
             <p className="services-closing">
               {copy.services.closing}
               <ArrowUpRight size={24} />
