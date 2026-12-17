@@ -1,0 +1,7 @@
+REVISÃO DE QUALIDADE — SOLVEX — 17/12/2026
+
+15 imagens das pastas de uso foram substituídas por PNGs HD. Logos: reconstruções vetoriais refinadas da identidade fornecida, com SVGs editáveis e PNGs transparentes. Logo de referência: render sobre fundo preto. Paleta: recomposta em vetor com os mesmos cinco valores de cor e PNG 3200px. Identidade: painel reconstruído em alta resolução, explicitamente identificado no nome; não é a imagem original aprovada. Cartão/app: restauração ilustrativa com IA já preparada, sem representar fotografia documental. Landing ES e EN: renders de 3200px da implementação; EN é conceito de tradução e não página publicada. Estes materiais não são mera ampliação dos pixels antigos.
+
+A referência externa Inspiracao_Artrix.webp foi revisada e preservada: não há fonte de maior resolução disponível neste kit; inventar detalhes e textos não seria restauração fiel. Os manuais PDF/DOCX foram preservados sem alteração de conteúdo. A pasta 06 contém também versões HD e vetores previamente preparados, mantidos.
+
+Os originais substituídos, inclusive o ZIP anterior, foram copiados no Drive para a pasta Originais preservados — antes da revisão HD 2026-12-17. Os arquivos de uso foram atualizados mantendo os IDs/links, salvo o nome descritivo do painel reconstruído. Prefira SVG para logos em qualquer escala e baixe o PNG original para avaliar nitidez; a miniatura do Drive não representa a resolução completa.

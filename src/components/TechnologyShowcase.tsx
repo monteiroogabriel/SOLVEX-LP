@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useId, useState } from "react";
 import { Blocks, Gauge, ShieldCheck, Sparkles } from "lucide-react";
 import { principles } from "@/content/es";
 import styles from "./TechnologyShowcase.module.css";
@@ -48,70 +48,29 @@ function TechnologyPhoto({
 }
 
 export function TechnologyShowcase() {
-  const showcase = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = showcase.current;
-    if (!root) return;
-    const rows = Array.from(root.querySelectorAll<HTMLElement>("article"));
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    let frame = 0;
-
-    const draw = () => {
-      frame = 0;
-      const focus = window.innerHeight * 0.6;
-      let closest = Infinity;
-      let active = 0;
-      rows.forEach((row, index) => {
-        const { top, height } = row.getBoundingClientRect();
-        const distance = Math.abs(top + height / 2 - focus);
-        const proximity = Math.max(0, 1 - distance / (height * 1.15));
-        row.style.setProperty("--proximity", proximity.toFixed(3));
-        if (distance < closest) {
-          closest = distance;
-          active = index;
-        }
-      });
-      root.dataset.active = String(active);
-    };
-
-    const schedule = () => {
-      if (visible && !reduced.matches && !frame)
-        frame = requestAnimationFrame(draw);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      schedule();
-    });
-    observer.observe(root);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    reduced.addEventListener("change", schedule);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      reduced.removeEventListener("change", schedule);
-    };
-  }, []);
+  const [active, setActive] = useState(0);
+  const id = useId();
 
   return (
-    <div ref={showcase} className={styles.showcase} data-active="0">
-      <div className={styles.visual} aria-hidden="true">
+    <div className={styles.showcase} data-active={active}>
+      <div className={styles.visual}>
         <div className={styles.viewport}>
-          {photographs.map(({ subject }) => (
-            <div className={styles.photoLayer} key={subject}>
-              <TechnologyPhoto subject={subject} />
+          {photographs.map((photo, index) => (
+            <div
+              className={styles.photoLayer}
+              key={photo.subject}
+              data-selected={active === index}
+              aria-hidden={active !== index}
+            >
+              <TechnologyPhoto {...photo} />
             </div>
           ))}
           <div className={styles.beam} />
           <div className={styles.reticle} />
         </div>
-        <div className={styles.indicator}>
-          {principles.map(({ title }) => (
-            <span key={title} />
+        <div className={styles.indicator} aria-hidden="true">
+          {principles.map(({ title }, index) => (
+            <span key={title} data-selected={active === index} />
           ))}
         </div>
       </div>
@@ -120,20 +79,41 @@ export function TechnologyShowcase() {
           const Icon = icons[index];
           return (
             <article key={title} className={styles.principle}>
-              <span className={styles.icon} aria-hidden="true">
-                <Icon size={28} strokeWidth={1.4} />
-              </span>
-              <div className={styles.copy}>
-                <h3 lang="en">{title}</h3>
-                <p>{description}</p>
-              </div>
-              <span className={styles.index} aria-hidden="true">
-                0{index + 1}
-              </span>
-              <div className={styles.mobilePhoto}>
-                <TechnologyPhoto {...photographs[index]} />
-                <div className={styles.beam} aria-hidden="true" />
-              </div>
+              <button
+                type="button"
+                className={styles.select}
+                aria-pressed={active === index}
+                aria-labelledby={`${id}-title-${index}`}
+                aria-describedby={`${id}-description-${index}`}
+                onClick={() => setActive(index)}
+              >
+                <span className={styles.icon} aria-hidden="true">
+                  <Icon size={28} strokeWidth={1.4} />
+                </span>
+                <span className={styles.copy}>
+                  <span
+                    id={`${id}-title-${index}`}
+                    className={styles.title}
+                    lang="en"
+                  >
+                    {title}
+                  </span>
+                  <span
+                    id={`${id}-description-${index}`}
+                    className={styles.description}
+                  >
+                    {description}
+                  </span>
+                </span>
+                <span className={styles.index} aria-hidden="true">
+                  0{index + 1}
+                </span>
+              </button>
+              {active === index && (
+                <div className={styles.mobilePhoto}>
+                  <TechnologyPhoto {...photographs[index]} />
+                </div>
+              )}
             </article>
           );
         })}

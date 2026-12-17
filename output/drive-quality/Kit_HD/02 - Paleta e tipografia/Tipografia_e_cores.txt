@@ -1,0 +1,12 @@
+SOLVEX — identidade visual
+
+Acid Lime: #DAFF36
+Deep Black: #0A0A0A
+Pure White: #FFFFFF
+Graphite: #1E1E1E
+Olive: #5B6B42
+
+Space Grotesk — títulos e display: https://fonts.google.com/specimen/Space+Grotesk
+Inter — interface e texto: https://fonts.google.com/specimen/Inter
+
+Olive: leitura aproximada da referência visual.
