@@ -15,7 +15,7 @@ Web Development, Custom Systems, Digital Care. Espanhol da Espanha. Sem preços,
 ## Brand Commitments
 Identidade oficial do kit fornecido no Drive, preservando símbolo, paleta e fontes. O HTML 3d-jack é referência de interação e escala, sem reutilização de projetos ou imagens alheias como portfólio.
 ## Evidence on Hand
-Kit em .reference/Solvex_Brand_Kit. HUB da Fé, https://hubdafe.vercel.app/, crédito confirmado pelo usuário como projeto da Solvex para cliente; captura real da aplicação. Os projetos 2 e 3 estão reservados nos dados, não apresentados como trabalhos concluídos.
+Kit em .reference/Solvex_Brand_Kit. HUB da Fé, https://hubdafe.vercel.app/, crédito confirmado pelo usuário como projeto da Solvex para cliente; captura real da aplicação. SendFlush, https://sendflush.lovable.app/, incluído a pedido do usuário com capturas do painel, agendamento e relatórios, com dados da operação ocultos. As reservas nos dados continuam fora do portfólio.
 ## Product Principles
 Projetos como prova. Clareza comercial. Parceria contínua. Qualidade sobre quantidade. Nenhuma afirmação comercial fictícia.
 ## Accessibility & Inclusion

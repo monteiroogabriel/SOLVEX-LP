@@ -14,6 +14,7 @@ export type Project = {
   tags: string[];
   credit:
     | "Proyecto para cliente"
+    | "Proyecto de Solvex"
     | "Proyecto propio"
     | "Trabajo anterior del equipo"
     | "Proyecto conceptual";
@@ -71,6 +72,54 @@ export const projects: Project[] = [
         alt: "Presentación y funcionamiento de la plataforma HUB da Fé",
         caption:
           "El propósito y la propuesta de la plataforma, explicados con claridad.",
+      },
+    ],
+  },
+  {
+    slug: "sendflush",
+    name: "SendFlush",
+    category: "Custom Software · Web Application",
+    description:
+      "Una aplicación web para preparar campañas de mensajería, programar los envíos y consultar las entregas, respuestas y clics de cada campaña.",
+    tags: ["Software a medida", "Gestión de campañas", "Informes"],
+    credit: "Proyecto de Solvex",
+    published: true,
+    cover: "/projects/sendflush.webp",
+    url: "https://sendflush.lovable.app/",
+    summary: "Del primer envío al seguimiento de la campaña.",
+    challenge:
+      "Coordinar las listas de contactos, la preparación de los mensajes y el calendario de envíos, y poder consultar después qué ha ocurrido en cada campaña.",
+    solution:
+      "SendFlush conecta la agenda de envíos con los informes de campaña. Cada envío tiene su fecha, volumen y lista de contactos, y el equipo puede seguir las entregas y la interacción desde el mismo sistema.",
+    features: [
+      "Agenda de envíos y lista de comprobación previa",
+      "Importación de listas de contactos",
+      "Informes de entregas, respuestas y clics",
+    ],
+    screens: [
+      {
+        id: "panel",
+        label: "Panel general",
+        src: "/projects/sendflush.webp",
+        alt: "Panel general de SendFlush con los valores de la cuenta ocultos",
+        caption:
+          "El panel reúne el volumen de envíos y los indicadores de actividad. Datos de la cuenta ocultos.",
+      },
+      {
+        id: "programacion",
+        label: "Programación",
+        src: "/projects/sendflush-schedule.webp",
+        alt: "Formulario de SendFlush para programar un envío, con campos de fecha, volumen y lista de contactos",
+        caption:
+          "El formulario permite definir la fecha y el volumen, adjuntar la lista y revisar la preparación antes del envío.",
+      },
+      {
+        id: "informes",
+        label: "Informes",
+        src: "/projects/sendflush-reports.webp",
+        alt: "Informe de campaña con secciones de entregas, respuestas y clics y con los datos ocultos",
+        caption:
+          "Cada campaña tiene su propio informe de entregas e interacciones. Contactos y métricas ocultos.",
       },
     ],
   },

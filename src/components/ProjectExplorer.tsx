@@ -7,14 +7,14 @@ import styles from "./ProjectExplorer.module.css";
 
 export function ProjectExplorer({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState(0);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [screen, setScreen] = useState(0);
   const [modal, setModal] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const origin = useRef<HTMLElement | null>(null);
   const list = useRef<HTMLDivElement>(null);
-  const scrollProject = useRef<string | null>(null);
-  const manualProject = useRef<string | null>(null);
+  const scrollCount = useRef(0);
+  const manualProjects = useRef(new Map<string, boolean>());
   const active = projects[selected];
   useEffect(() => {
     if (!modal) return;
@@ -32,52 +32,141 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
     const root = list.current;
     if (!root || modal) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const triggers = Array.from(
+    const rows = Array.from(
       root.querySelectorAll<HTMLButtonElement>("[data-project-trigger]"),
-    );
+    ).map((trigger) => {
+      const panel = trigger
+        .closest("article")
+        ?.querySelector("[data-project-brief]");
+      return {
+        slug: trigger.dataset.projectTrigger!,
+        trigger,
+        panel,
+        details: panel?.querySelector(`.${styles.rowDetails}`),
+      };
+    });
     const section = root.closest("section") ?? root;
-    const panels = Array.from(root.querySelectorAll("[data-project-brief]"));
-    const lastBrief = panels.at(-1)?.querySelector(`.${styles.rowDetails}`);
     let frame = 0;
     let previousY = window.scrollY;
+    let exitedAtBottom = false;
+    let boundaryObserver: ResizeObserver | null = null;
+    let boundaryTarget: number | null = null;
+    const stopCompensating = () => {
+      boundaryObserver?.disconnect();
+      boundaryObserver = null;
+      boundaryTarget = null;
+    };
+    const preserveSectionBoundary = (visibleHeight: number, target: number) => {
+      stopCompensating();
+      let previousHeight = Math.round(visibleHeight);
+      const targetHeight = Math.round(target);
+      const opening = targetHeight > previousHeight;
+      boundaryTarget = targetHeight;
+      boundaryObserver = new ResizeObserver(() => {
+        const height = Math.round(
+          rows.reduce(
+            (total, { panel }) =>
+              total + (panel?.getBoundingClientRect().height ?? 0),
+            0,
+          ),
+        );
+        if (height !== previousHeight) {
+          // Keep the following section in place as the briefs change height.
+          const before = window.scrollY;
+          window.scrollBy({
+            top: height - previousHeight,
+            behavior: "instant",
+          });
+          previousY += window.scrollY - before;
+        }
+        previousHeight = height;
+        if (opening ? height >= targetHeight : height <= targetHeight) {
+          stopCompensating();
+        }
+      });
+      boundaryObserver.observe(root);
+    };
     const update = () => {
       frame = 0;
       const scrollingUp = window.scrollY < previousY;
       previousY = window.scrollY;
       if (reducedMotion.matches) return;
 
-      const readingLine = window.innerHeight * 0.6;
-      // Measure the section as if only the last brief were open so closing it
-      // doesn't move the boundary used to reopen it.
-      const visibleBriefHeight = panels.reduce(
-        (height, panel) => height + panel.getBoundingClientRect().height,
+      const viewport = window.innerHeight;
+      const firstReadingLine = viewport * 0.6;
+      const nextReadingLine = firstReadingLine + Math.min(viewport * 0.15, 120);
+      const measurements = rows.map(({ panel, details }) => ({
+        visible: panel?.getBoundingClientRect().height ?? 0,
+        full: details?.getBoundingClientRect().height ?? 0,
+      }));
+      const visibleHeight = measurements.reduce(
+        (height, { visible }) => height + visible,
         0,
       );
-      const sectionEnd =
-        section.getBoundingClientRect().bottom -
-        visibleBriefHeight +
-        (lastBrief?.getBoundingClientRect().height ?? 0);
-      const pastEnd = sectionEnd <= Math.max(180, window.innerHeight * 0.5);
-      let next: string | null = null;
+      const fullHeight = measurements.reduce(
+        (height, { full }) => height + full,
+        0,
+      );
+      const bottom = section.getBoundingClientRect().bottom;
+      // Use the fully open height so closing the briefs keeps the exit point stable.
+      const openBottom = bottom + fullHeight - visibleHeight;
+      const restoringAtBoundary =
+        boundaryTarget !== null && boundaryTarget > visibleHeight;
+      const exitLine = Math.max(180, viewport * 0.5);
+      // Reenter at the visible boundary when scrolling back from below.
+      const pastEnd = exitedAtBottom
+        ? !scrollingUp || bottom <= exitLine + 24
+        : bottom <= 0 ||
+          (restoringAtBoundary ? bottom : openBottom) <= exitLine;
+      const returningNearEnd =
+        exitedAtBottom && !pastEnd && bottom <= nextReadingLine;
+      if (exitedAtBottom && !pastEnd) stopCompensating();
+      exitedAtBottom = pastEnd;
+      const overrides = manualProjects.current;
+      const previousCount = scrollCount.current;
+      let nextCount = 0;
+      let offset =
+        returningNearEnd || restoringAtBoundary ? bottom - openBottom : 0;
       if (!pastEnd) {
-        for (const trigger of triggers) {
-          if (trigger.getBoundingClientRect().top > readingLine) break;
-          next = trigger.dataset.projectTrigger ?? null;
+        for (const [index, { slug, trigger }] of rows.entries()) {
+          const readingLine = index === 0 ? firstReadingLine : nextReadingLine;
+          if (trigger.getBoundingClientRect().top + offset > readingLine) break;
+          nextCount++;
+          const { full, visible } = measurements[index];
+          const willOpen =
+            index >= previousCount || overrides.get(slug) !== false;
+          // Account for earlier briefs still transitioning to their new height.
+          offset += (willOpen ? full : 0) - visible;
         }
       }
-      const leavingManualProject =
-        next === null &&
-        manualProject.current !== null &&
-        (scrollingUp || pastEnd);
-      if (next === scrollProject.current && !leavingManualProject) return;
-      scrollProject.current = next;
-      if (next !== null && next === manualProject.current) return;
-      manualProject.current = null;
+      const leaving = pastEnd || (scrollingUp && nextCount === 0);
+      if (nextCount === previousCount && !(leaving && overrides.size)) return;
+      if (pastEnd && visibleHeight > 0) {
+        preserveSectionBoundary(visibleHeight, 0);
+      } else if (returningNearEnd && nextCount === rows.length) {
+        preserveSectionBoundary(visibleHeight, fullHeight);
+      }
+      scrollCount.current = nextCount;
+      if (leaving) {
+        overrides.clear();
+      } else {
+        for (const { slug } of rows.slice(
+          Math.min(previousCount, nextCount),
+          Math.max(previousCount, nextCount),
+        )) {
+          overrides.delete(slug);
+        }
+      }
+      const next = new Set(
+        rows
+          .filter(({ slug }, index) => overrides.get(slug) ?? index < nextCount)
+          .map(({ slug }) => slug),
+      );
       const focusedCard = root
         .querySelector("[data-project-brief]:focus-within")
         ?.closest("article")
         ?.querySelector<HTMLButtonElement>("[data-project-trigger]");
-      if (focusedCard && focusedCard.dataset.projectTrigger !== next) {
+      if (focusedCard && !next.has(focusedCard.dataset.projectTrigger ?? "")) {
         focusedCard.focus({ preventScroll: true });
       }
       setExpanded(next);
@@ -89,6 +178,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
     return () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
+      stopCompensating();
     };
   }, [modal, projects]);
   if (!active)
@@ -114,65 +204,71 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
   return (
     <div className={styles.explorer}>
       <div className={styles.projectIndex} ref={list}>
-        {projects.map((project, i) => (
-          <article className={styles.indexEntry} key={project.slug}>
-            <h3 className={styles.indexTitle}>
-              <button
-                className={styles.rowTrigger}
-                aria-label={`${expanded === project.slug ? "Cerrar resumen de" : "Ver resumen de"} ${project.name}`}
-                data-project-trigger={project.slug}
-                aria-expanded={expanded === project.slug}
-                aria-controls={`project-detail-${project.slug}`}
-                onClick={() => {
-                  manualProject.current = project.slug;
-                  setExpanded(expanded === project.slug ? null : project.slug);
-                }}
-              >
-                <span className={`${styles.rowNumber} marker-number`}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className={styles.rowName}>
-                  {project.name}
-                  <span>{project.credit}</span>
-                </span>
-                <span className={styles.rowCategory}>
-                  {project.tags[0] || project.category}
-                </span>
-                <span className={styles.rowExpand}>
-                  <span aria-hidden="true">
-                    {expanded === project.slug
-                      ? "Cerrar resumen"
-                      : "Ver resumen"}
+        {projects.map((project, i) => {
+          const isExpanded = expanded.has(project.slug);
+          return (
+            <article className={styles.indexEntry} key={project.slug}>
+              <h3 className={styles.indexTitle}>
+                <button
+                  className={styles.rowTrigger}
+                  aria-label={`${isExpanded ? "Cerrar resumen de" : "Ver resumen de"} ${project.name}`}
+                  data-project-trigger={project.slug}
+                  aria-expanded={isExpanded}
+                  aria-controls={`project-detail-${project.slug}`}
+                  onClick={() => {
+                    manualProjects.current.set(project.slug, !isExpanded);
+                    setExpanded((current) => {
+                      const next = new Set(current);
+                      if (isExpanded) next.delete(project.slug);
+                      else next.add(project.slug);
+                      return next;
+                    });
+                  }}
+                >
+                  <span className={`${styles.rowNumber} marker-number`}>
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <Plus size={19} aria-hidden="true" />
-                </span>
-              </button>
-            </h3>
-            <div
-              id={`project-detail-${project.slug}`}
-              className={styles.rowPanel}
-              data-project-brief=""
-              inert={expanded !== project.slug}
-            >
-              <div className={styles.rowPanelClip}>
-                <div className={styles.rowDetails}>
-                  <p>{project.description}</p>
-                  <div className={styles.tags}>
-                    {project.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
-                  <div className={styles.rowActions}>
-                    <button onClick={() => open(i)}>
-                      Ampliar proyecto
-                      <Maximize2 size={16} />
-                    </button>
+                  <span className={styles.rowName}>
+                    {project.name}
+                    <span>{project.credit}</span>
+                  </span>
+                  <span className={styles.rowCategory}>
+                    {project.tags[0] || project.category}
+                  </span>
+                  <span className={styles.rowExpand}>
+                    <span aria-hidden="true">
+                      {isExpanded ? "Cerrar resumen" : "Ver resumen"}
+                    </span>
+                    <Plus size={19} aria-hidden="true" />
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={`project-detail-${project.slug}`}
+                className={styles.rowPanel}
+                data-project-brief=""
+                inert={!isExpanded}
+              >
+                <div className={styles.rowPanelClip}>
+                  <div className={styles.rowDetails}>
+                    <p>{project.description}</p>
+                    <div className={styles.tags}>
+                      {project.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    <div className={styles.rowActions}>
+                      <button onClick={() => open(i)}>
+                        Ampliar proyecto
+                        <Maximize2 size={16} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
       <dialog
         ref={dialog}

@@ -8,6 +8,9 @@
 | `src/content/symbol.json` | Máscara alfa de Solvex_Simbolo_Verde.png | Extração de contornos e simplificação de 5px, extrudidos em Three.js |
 | `src/app/icon.png` | Solvex_Simbolo_Verde.png | Redução a 64px |
 | `public/projects/hub-da-fe.webp` | https://hubdafe.vercel.app/, captura de 16/12/2026 | Captura do site real a 1440 × 1000 e WebP |
+| `public/projects/sendflush.webp` | https://sendflush.lovable.app/, painel autenticado, captura de 17/12/2026 | Dados da conta e indicadores ocultos, conversão a WebP |
+| `public/projects/sendflush-schedule.webp` | Formulário de agendamento do SendFlush | Formulário sem dados de cliente, convertido a WebP |
+| `public/projects/sendflush-reports.webp` | Relatórios internos do SendFlush | Contatos, campanha e métricas ocultos, conversão a WebP |
 | `src/app/fonts/*` | Google Fonts, Space Grotesk e Inter | Arquivos locais e licenças OFL incluídos |
 | Open Graph | Código em src/app/opengraph-image.tsx | Composição com logo e tipografia oficiais |
 
