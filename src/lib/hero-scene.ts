@@ -8,13 +8,16 @@ export async function createHeroScene(
   environmentData: ArrayBuffer,
   { signal, onReady }: Options,
 ) {
+  const touchDevice = window.matchMedia("(any-hover: none)");
   const renderer = new THREE.WebGLRenderer({
     alpha: true,
-    antialias: true,
-    powerPreference: "low-power",
+    antialias: !touchDevice.matches,
+    powerPreference: "default",
   });
-  // Retain Retina detail, while avoiding unbounded 3x/4x buffers on phones.
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+  // Keep the buffer small on phones, where the symbol also rotates at rest.
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, touchDevice.matches ? 1 : 1.7),
+  );
   configureHeroRenderer(renderer);
   const scene = new THREE.Scene();
   const pixels = new Uint16Array(environmentData);
@@ -63,7 +66,6 @@ export async function createHeroScene(
       frame = 0;
     }
   };
-  const touchDevice = window.matchMedia("(any-hover: none)");
   const draw = (time = 0) => {
     frame = 0;
     if (disposed || paused || !visible || document.hidden) return;
@@ -79,9 +81,10 @@ export async function createHeroScene(
     group.rotation.y += (targetY - group.rotation.y) * 0.14;
     renderer.render(scene, camera);
     if (
-      touchDevice.matches || Math.abs(targetX - group.rotation.x) +
+      touchDevice.matches ||
+      Math.abs(targetX - group.rotation.x) +
         Math.abs(targetY - group.rotation.y) >
-      0.00025
+        0.00025
     )
       frame = requestAnimationFrame(draw);
   };
@@ -161,9 +164,12 @@ export async function createHeroScene(
     initialized = true;
     onReady();
     dimensions.observe(root);
-    viewport.observe(root);
+    viewport.observe(root.closest(".hero") ?? root);
     document.addEventListener("visibilitychange", pageVisibility);
-    window.addEventListener("pointermove", move, { passive: true, capture: true });
+    window.addEventListener("pointermove", move, {
+      passive: true,
+      capture: true,
+    });
     document.documentElement.addEventListener("pointerleave", leave);
     requestDraw();
     return {

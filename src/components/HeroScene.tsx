@@ -54,14 +54,21 @@ export function HeroScene() {
         frame = 0;
         if (!visible || document.hidden) return;
         const bounds = hero.getBoundingClientRect();
-        const progress = getHeroScrollProgress(
-          window.scrollY,
-          bounds.height,
-          window.innerHeight,
-        );
+        const progress = getHeroScrollProgress(window.scrollY, bounds.bottom);
         const motion = getHeroScrollFrame(progress, mobile.matches);
+        const height = art.offsetHeight;
+        const center = bounds.top + art.offsetTop + height / 2;
+        // Keep the enlarged mark in frame as the hero continues out of view.
+        const lift = Math.min(1, progress / 0.65);
+        const minCenter = window.innerHeight * (lift * 0.7 - 0.53);
+        const y = Math.max((motion.y / 100) * height, minCenter - center);
+        const holdRender = mobile.matches && progress >= 0.3;
+        if (pausedRef.current !== holdRender) {
+          pausedRef.current = holdRender;
+          controller.current?.setPaused(holdRender);
+        }
         art.style.setProperty("--hero-scroll-x", `${motion.x.toFixed(3)}%`);
-        art.style.setProperty("--hero-scroll-y", `${motion.y.toFixed(3)}%`);
+        art.style.setProperty("--hero-scroll-y", `${y.toFixed(2)}px`);
         art.style.setProperty("--hero-scroll-scale", motion.scale.toFixed(4));
         art.style.setProperty(
           "--hero-scroll-rotation",
@@ -77,7 +84,7 @@ export function HeroScene() {
         );
         art.dataset.scrollProgress = progress.toFixed(4);
         art.dataset.scrollState =
-          progress <= 0 ? "rest" : progress < 0.8 ? "passing" : "gone";
+          progress <= 0 ? "rest" : progress < 1 ? "passing" : "gone";
       };
       const requestDraw = () => {
         if (visible && !document.hidden && !frame)
@@ -98,7 +105,11 @@ export function HeroScene() {
       const viewport = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         listen(visible && !document.hidden);
-        requestDraw();
+        if (visible) requestDraw();
+        else if (entry.boundingClientRect.bottom <= 0) {
+          art.dataset.scrollProgress = "1.0000";
+          art.dataset.scrollState = "gone";
+        }
       });
       const pageVisibility = () => {
         listen(visible && !document.hidden);

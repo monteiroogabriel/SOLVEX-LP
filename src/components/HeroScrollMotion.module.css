@@ -13,7 +13,7 @@
 }
 
 .motion[data-scroll-state="passing"] {
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .motion[data-scroll-state="gone"] {
