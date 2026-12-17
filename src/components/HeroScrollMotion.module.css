@@ -1,3 +1,20 @@
+.clip {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% var(--hero-art-bottom, 100%),
+    0 var(--hero-art-bottom, 100%)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.clip:has(.motion[data-scroll-state="passing"]) {
+  z-index: 4;
+}
+
 .motion {
   transform-origin: 50% 50%;
   transform: translate3d(var(--hero-scroll-x, 0%), var(--hero-scroll-y, 0%), 0)

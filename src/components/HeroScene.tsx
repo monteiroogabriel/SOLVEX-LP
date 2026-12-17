@@ -21,7 +21,20 @@ export function HeroScene() {
   useEffect(() => {
     const art = artwork.current;
     const hero = art?.closest<HTMLElement>(".hero");
-    if (!art || !hero) return;
+    const clip = art?.parentElement;
+    const baseline = hero?.querySelector<HTMLElement>(".hero-baseline");
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (!art || !hero || !clip || !baseline) return;
+    const updateClip = () => {
+      clip.style.setProperty(
+        "--hero-art-bottom",
+        `${baseline.getBoundingClientRect().top - hero.getBoundingClientRect().top}px`,
+      );
+    };
+    const clipDimensions = new ResizeObserver(updateClip);
+    clipDimensions.observe(hero);
+    clipDimensions.observe(baseline);
+    updateClip();
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia("(max-width: 760px)");
     let detach = () => {};
@@ -54,7 +67,12 @@ export function HeroScene() {
         frame = 0;
         if (!visible || document.hidden) return;
         const bounds = hero.getBoundingClientRect();
-        const progress = getHeroScrollProgress(window.scrollY, bounds.bottom);
+        const line = baseline.getBoundingClientRect().top;
+        const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+        const progress = getHeroScrollProgress(
+          window.scrollY,
+          line - headerBottom,
+        );
         const motion = getHeroScrollFrame(progress, mobile.matches);
         const height = art.offsetHeight;
         const center = bounds.top + art.offsetTop + height / 2;
@@ -62,7 +80,7 @@ export function HeroScene() {
         const lift = Math.min(1, progress / 0.65);
         const minCenter = window.innerHeight * (lift * 0.7 - 0.53);
         const y = Math.max((motion.y / 100) * height, minCenter - center);
-        const holdRender = mobile.matches && progress >= 0.3;
+        const holdRender = progress >= 1 || (mobile.matches && progress >= 0.3);
         if (pausedRef.current !== holdRender) {
           pausedRef.current = holdRender;
           controller.current?.setPaused(holdRender);
@@ -118,6 +136,7 @@ export function HeroScene() {
       const dimensions = new ResizeObserver(requestDraw);
       viewport.observe(hero);
       dimensions.observe(hero);
+      if (header) dimensions.observe(header);
       document.addEventListener("visibilitychange", pageVisibility);
       detach = () => {
         listen(false);
@@ -131,6 +150,7 @@ export function HeroScene() {
     preference.addEventListener("change", configure);
     return () => {
       detach();
+      clipDimensions.disconnect();
       preference.removeEventListener("change", configure);
     };
   }, [paused]);
@@ -185,35 +205,37 @@ export function HeroScene() {
     };
   }, []);
   return (
-    <div
-      ref={artwork}
-      className={`hero-art ${styles.motion}`}
-      role="group"
-      aria-label="Símbolo tridimensional de Solvex"
-      data-paused={paused}
-      data-ready={ready}
-    >
-      <div className="hero-art-light" />
-      <div className="scene-host" ref={host} aria-hidden="true" />
+    <div className={styles.clip}>
       <div
-        className={`scene-fallback ${ready ? "scene-fallback-hidden" : ""}`}
-        aria-hidden="true"
+        ref={artwork}
+        className={`hero-art ${styles.motion}`}
+        role="group"
+        aria-label="Símbolo tridimensional de Solvex"
+        data-paused={paused}
+        data-ready={ready}
       >
-        <img
-          src="/brand/hero-3d-2048.webp"
-          srcSet="/brand/hero-3d-768.webp 768w, /brand/hero-3d-1280.webp 1280w, /brand/hero-3d-2048.webp 2048w"
-          sizes="(max-width:760px) 74vw, 55vw"
-          width={2048}
-          height={2048}
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-        />
+        <div className="hero-art-light" />
+        <div className="scene-host" ref={host} aria-hidden="true" />
+        <div
+          className={`scene-fallback ${ready ? "scene-fallback-hidden" : ""}`}
+          aria-hidden="true"
+        >
+          <img
+            src="/brand/hero-3d-2048.webp"
+            srcSet="/brand/hero-3d-768.webp 768w, /brand/hero-3d-1280.webp 1280w, /brand/hero-3d-2048.webp 2048w"
+            sizes="(max-width:760px) 74vw, 55vw"
+            width={2048}
+            height={2048}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+        <span className="art-coordinate art-coordinate-top">S / 01</span>
+        <span className="art-coordinate art-coordinate-bottom">
+          SOLVE. CREATE. EVOLVE.
+        </span>
       </div>
-      <span className="art-coordinate art-coordinate-top">S / 01</span>
-      <span className="art-coordinate art-coordinate-bottom">
-        SOLVE. CREATE. EVOLVE.
-      </span>
     </div>
   );
 }

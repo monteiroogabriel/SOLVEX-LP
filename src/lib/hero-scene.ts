@@ -11,12 +11,12 @@ export async function createHeroScene(
   const touchDevice = window.matchMedia("(any-hover: none)");
   const renderer = new THREE.WebGLRenderer({
     alpha: true,
-    antialias: !touchDevice.matches,
+    antialias: true,
     powerPreference: "default",
   });
-  // Keep the buffer small on phones, where the symbol also rotates at rest.
+  // Keep high-density screens sharp without rendering at their full pixel ratio.
   renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, touchDevice.matches ? 1 : 1.7),
+    Math.min(window.devicePixelRatio, touchDevice.matches ? 1.65 : 1.7),
   );
   configureHeroRenderer(renderer);
   const scene = new THREE.Scene();

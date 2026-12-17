@@ -382,9 +382,6 @@ img {
   padding-bottom: 100px;
   isolation: isolate;
 }
-.hero:has(.hero-art[data-scroll-state="passing"]) {
-  z-index: 1;
-}
 .hero-copy {
   position: relative;
   z-index: 2;
