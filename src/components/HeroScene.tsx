@@ -55,7 +55,7 @@ export function HeroScene() {
         if (!visible || document.hidden) return;
         const bounds = hero.getBoundingClientRect();
         const progress = getHeroScrollProgress(
-          bounds.top,
+          window.scrollY,
           bounds.height,
           window.innerHeight,
         );
@@ -77,7 +77,7 @@ export function HeroScene() {
         );
         art.dataset.scrollProgress = progress.toFixed(4);
         art.dataset.scrollState =
-          progress <= 0.15 ? "rest" : progress < 0.8 ? "passing" : "gone";
+          progress <= 0 ? "rest" : progress < 0.8 ? "passing" : "gone";
       };
       const requestDraw = () => {
         if (visible && !document.hidden && !frame)

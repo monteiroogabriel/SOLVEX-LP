@@ -63,14 +63,23 @@ export async function createHeroScene(
       frame = 0;
     }
   };
-  const draw = () => {
+  const touchDevice = window.matchMedia("(any-hover: none)");
+  const draw = (time = 0) => {
     frame = 0;
     if (disposed || paused || !visible || document.hidden) return;
+    if (touchDevice.matches) {
+      // Trace an orbit around the model like a cursor circling the viewport.
+      const orbit = time * 0.001;
+      targetX = 0.16 + Math.sin(orbit) * 0.22;
+      targetY = -0.36 + Math.cos(orbit) * 0.38;
+      const targetZ = -0.1 + Math.sin(orbit + 0.6) * 0.12;
+      group.rotation.z += (targetZ - group.rotation.z) * 0.14;
+    }
     group.rotation.x += (targetX - group.rotation.x) * 0.14;
     group.rotation.y += (targetY - group.rotation.y) * 0.14;
     renderer.render(scene, camera);
     if (
-      Math.abs(targetX - group.rotation.x) +
+      touchDevice.matches || Math.abs(targetX - group.rotation.x) +
         Math.abs(targetY - group.rotation.y) >
       0.00025
     )
@@ -96,9 +105,8 @@ export async function createHeroScene(
   };
   const move = (event: PointerEvent) => {
     if (event.pointerType === "touch") return;
-    const box = root.getBoundingClientRect();
-    targetX = 0.16 + ((event.clientY - box.top) / box.height - 0.5) * 0.25;
-    targetY = -0.36 + ((event.clientX - box.left) / box.width - 0.5) * 0.4;
+    targetX = 0.16 + (event.clientY / window.innerHeight - 0.5) * 0.52;
+    targetY = -0.36 + (event.clientX / window.innerWidth - 0.5) * 0.86;
     requestDraw();
   };
   const leave = () => {
@@ -127,8 +135,8 @@ export async function createHeroScene(
     viewport.disconnect();
     dimensions.disconnect();
     document.removeEventListener("visibilitychange", pageVisibility);
-    root.removeEventListener("pointermove", move);
-    root.removeEventListener("pointerleave", leave);
+    window.removeEventListener("pointermove", move, true);
+    document.documentElement.removeEventListener("pointerleave", leave);
     signal.removeEventListener("abort", dispose);
     model.dispose();
     environment.dispose();
@@ -155,8 +163,9 @@ export async function createHeroScene(
     dimensions.observe(root);
     viewport.observe(root);
     document.addEventListener("visibilitychange", pageVisibility);
-    root.addEventListener("pointermove", move, { passive: true });
-    root.addEventListener("pointerleave", leave);
+    window.addEventListener("pointermove", move, { passive: true, capture: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    requestDraw();
     return {
       setPaused(value: boolean) {
         paused = value;

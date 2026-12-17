@@ -6,7 +6,7 @@ import {
 } from "../src/lib/hero-scroll";
 
 test("mantiene el encuadre inicial y limita el rebote del scroll", () => {
-  for (const progress of [-1, 0, 0.15]) {
+  for (const progress of [-1, 0]) {
     assert.deepEqual(getHeroScrollFrame(progress), {
       x: 0,
       y: 0,
@@ -17,6 +17,14 @@ test("mantiene el encuadre inicial y limita el rebote del scroll", () => {
     });
   }
   assert.deepEqual(getHeroScrollFrame(2), getHeroScrollFrame(1));
+});
+
+test("el primer píxel de scroll mueve, amplía y desenfoca el símbolo", () => {
+  const firstFrame = getHeroScrollFrame(getHeroScrollProgress(1, 800, 900));
+  assert.ok(firstFrame.x < 0);
+  assert.ok(firstFrame.scale > 1);
+  assert.ok(firstFrame.blur > 0);
+  assert.equal(firstFrame.opacity, 1);
 });
 
 test("el símbolo cruza la tipografía antes de disolverse", () => {
@@ -45,10 +53,10 @@ test("desaparece antes de que la segunda sección alcance media pantalla", () =>
     [800, 900],
     [790, 844],
   ]) {
-    const top = viewport * 0.5 - height;
-    const progress = getHeroScrollProgress(top, height, viewport);
+    const scrollY = height - viewport * 0.5;
+    const progress = getHeroScrollProgress(scrollY, height, viewport);
     assert.equal(getHeroScrollFrame(progress).opacity, 0);
   }
-  assert.equal(getHeroScrollProgress(1000, 800, 900), 0);
-  assert.equal(getHeroScrollProgress(-1000, 800, 900), 1);
+  assert.equal(getHeroScrollProgress(-1000, 800, 900), 0);
+  assert.equal(getHeroScrollProgress(1000, 800, 900), 1);
 });
