@@ -1,0 +1,104 @@
+.dropdown {
+  position: relative;
+  margin-top: 0;
+}
+.trigger {
+  width: 100%;
+  min-height: 53px;
+  padding: 13px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--lime);
+  border-radius: 0;
+  background: transparent;
+  color: #f2f4e9;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 250ms ease, background-color 250ms ease;
+}
+.trigger:hover,
+.dropdown[data-open="true"] .trigger {
+  border-bottom-color: #efffa0;
+  background: transparent;
+}
+.trigger:focus-visible,
+.option:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.placeholder { color: #a3ac96; }
+.selected { color: #f2f4e9; }
+.trigger svg {
+  flex: none;
+  color: var(--lime);
+  transition: transform 350ms ease;
+}
+.dropdown[data-open="true"] .trigger svg { transform: rotate(180deg); }
+.reveal {
+  position: absolute;
+  z-index: 15;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 400ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease;
+}
+.dropdown[data-open="true"] .reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.clip { min-height: 0; overflow: hidden; }
+.options {
+  display: grid;
+  gap: 3px;
+  margin-top: 6px;
+  padding: 7px;
+  border: 1px solid #daff363d;
+  border-radius: 12px;
+  background: #182016;
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 43px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #e5e9db;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.option:hover,
+.option[aria-pressed="true"] {
+  background: #daff361b;
+  color: #f5ffd3;
+}
+.option svg { color: var(--lime); }
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown[data-open="true"] .option {
+    animation: option-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--order) * 45ms);
+  }
+  @keyframes option-enter {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .trigger svg,
+  .reveal { transition: none; }
+}

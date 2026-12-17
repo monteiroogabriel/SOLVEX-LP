@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/content/es";
 export function Header({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [compact, setCompact] = useState(!home);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const close = (e: KeyboardEvent) => {
@@ -17,11 +18,25 @@ export function Header({ home = false }: { home?: boolean }) {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [open]);
+  useEffect(() => {
+    const update = () => {
+      setScrolled(window.scrollY > 24);
+      const hero = document.getElementById("inicio");
+      setCompact(!home || !hero || hero.getBoundingClientRect().bottom <= 140);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [home]);
   const href = (value: string) => (home ? value : `/${value}`);
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled} data-compact={compact}>
       <div className="header-inner">
-        <Link href="/" aria-label="Solvex — Inicio" className="brand">
+        <a href={href("#inicio")} aria-label="Solvex — Inicio" className="brand">
           <Image
             src="/brand/solvex-logo.svg"
             width={560}
@@ -29,7 +44,7 @@ export function Header({ home = false }: { home?: boolean }) {
             alt="Solvex"
             priority
           />
-        </Link>
+        </a>
         <nav className="desktop-nav" aria-label="Navegación principal">
           {navigation.map((item) => (
             <a href={href(item.href)} key={item.href}>

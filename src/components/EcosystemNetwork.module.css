@@ -150,6 +150,17 @@
   border-radius: 3px;
   background: #171d11;
 }
+.number {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.pillar:nth-of-type(even) .number::before {
+  transform: rotate(4deg) scaleX(-1);
+}
 
 .pillar:nth-of-type(1) {
   grid-area: presence;

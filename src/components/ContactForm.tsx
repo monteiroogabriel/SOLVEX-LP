@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { serviceOptions, validateContact } from "@/lib/contact";
+import { ServiceDropdown } from "@/components/ServiceDropdown";
 export function ContactForm({
   enabled,
   privacyUrl,
@@ -115,22 +116,10 @@ export function ContactForm({
             maxLength={254}
           />
         </label>
-        <label className="full">
-          ¿Qué necesitas? <span>*</span>
-          <select
-            name="service"
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-            required
-          >
-            <option value="" disabled>
-              Selecciona una opción
-            </option>
-            {serviceOptions.map((option) => (
-              <option key={option}>{option}</option>
-            ))}
-          </select>
-        </label>
+        <div className="full">
+          <span className="form-field-label">¿Qué necesitas? <span>*</span></span>
+          <ServiceDropdown value={service} onChange={setService} />
+        </div>
         <label className="full">
           Cuéntanos sobre tu proyecto <span>*</span>
           <textarea

@@ -17,6 +17,12 @@
 .homeWork :global(.section-heading p) {
   max-width: 410px;
 }
+:global(main):has(.homeWork) {
+  overflow-anchor: none;
+}
+.explorer .rowTrigger:focus-visible {
+  outline-offset: -4px;
+}
 .explorer button {
   font: inherit;
   cursor: pointer;
@@ -44,7 +50,10 @@
   text-align: right;
 }
 .indexEntry {
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
 }
 .indexTitle {
   margin: 0;
@@ -52,26 +61,26 @@
 }
 .rowTrigger {
   display: grid;
-  grid-template-columns: 38px 1fr 0.65fr 38px;
+  grid-template-columns: 38px minmax(0, 1fr) minmax(0, 0.65fr) auto;
   gap: 0;
   align-items: center;
   width: 100%;
   min-height: 110px;
   padding: 18px 20px;
   border: 0;
-  background: transparent;
-  color: var(--white);
+  background: #d0d2ca;
+  color: var(--black);
   text-align: left;
   transition:
     background 180ms,
     color 180ms;
 }
 .rowNumber {
+  position: relative;
+  --marker-fill: #1b2012;
+  --marker-ink: var(--lime);
   font-size: 12px;
-  font-weight: 400;
-  color: var(--muted);
   align-self: start;
-  padding-top: 7px;
 }
 .rowName {
   display: block;
@@ -88,11 +97,11 @@
   font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0;
-  color: var(--muted);
+  color: #595b53;
   font-weight: 400;
 }
 .rowCategory {
-  color: var(--muted);
+  color: #595b53;
   font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
@@ -100,10 +109,14 @@
 }
 .rowExpand {
   justify-self: end;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  color: #36400b;
+  font-size: 13px;
 }
 .rowExpand svg {
   transition: transform 300ms var(--motion-ease);
@@ -111,32 +124,39 @@
 .rowTrigger[aria-expanded="true"] .rowExpand svg {
   transform: rotate(45deg);
 }
-.selectedEntry .rowTrigger {
-  background: #d0d2ca;
-  color: var(--black);
-}
-.selectedEntry .rowNumber,
-.selectedEntry .rowName > span,
-.selectedEntry .rowCategory {
-  color: #595b53;
-}
-.rowTrigger:hover {
+.rowTrigger[aria-expanded="true"] .rowExpand {
   background: var(--lime);
+  border-color: #61721d;
   color: var(--black);
 }
-.rowTrigger:hover .rowNumber,
-.rowTrigger:hover .rowName > span,
-.rowTrigger:hover .rowCategory {
-  color: #3e451d;
+.rowTrigger:not([aria-expanded="true"]):hover {
+  background: var(--lime);
+}
+.rowTrigger:not([aria-expanded="true"]):hover .rowExpand,
+.rowTrigger:focus-visible .rowExpand {
+  background: var(--black);
+  color: var(--lime);
+}
+.rowPanel {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 440ms cubic-bezier(0.35, 0, 0.2, 1),
+    opacity 280ms ease;
+}
+.rowPanel[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.rowPanelClip {
+  min-height: 0;
+  overflow: hidden;
 }
 .rowDetails {
   padding: 26px 26px 30px 58px;
   background: #141510;
   border-top: 1px solid var(--line);
-  animation: detail-enter 360ms var(--motion-ease);
-}
-.rowDetails[hidden] {
-  display: none;
 }
 .rowDetails > p {
   max-width: 540px;
@@ -157,6 +177,10 @@
   color: #b9bbae;
   font-size: 12px;
   line-height: 1.5;
+}
+.rowDetails .tags > span {
+  border-color: #daff3659;
+  color: var(--lime);
 }
 .rowActions {
   display: flex;
@@ -221,6 +245,7 @@
   width: 100%;
   padding: 0;
   border: 1px solid #45483c;
+  border-radius: 14px;
   background: #23251c;
   aspect-ratio: 1.65;
   isolation: isolate;
@@ -469,6 +494,7 @@
   padding: 22px 28px 0;
   background: #171a10;
   border: 1px solid #34382a;
+  border-radius: 14px;
   isolation: isolate;
 }
 .stage:focus-visible {
@@ -901,7 +927,7 @@
     display: none;
   }
   .rowTrigger {
-    grid-template-columns: 32px 1fr 30px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
     padding-inline: 16px;
   }
   .indexLegend {
@@ -959,10 +985,15 @@
   .rowTrigger {
     min-height: 100px;
     padding: 18px 12px;
-    grid-template-columns: 30px 1fr 34px;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
   }
   .rowName {
-    font-size: 30px;
+    font-size: clamp(20px, 5.5vw, 30px);
+  }
+  .rowExpand {
+    gap: 4px;
+    padding: 6px 7px;
+    font-size: 11px;
   }
   .rowName > span {
     font-size: 12px;

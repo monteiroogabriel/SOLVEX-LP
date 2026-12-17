@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Maximize2, Pause, Play } from "lucide-react";
 import type { Project, ProjectScreen } from "@/content/projects";
 import styles from "./ProjectExplorer.module.css";
 export function screensFor(project: Project): ProjectScreen[] {
@@ -33,11 +33,33 @@ export function ProjectStage({
   compact?: boolean;
 }) {
   const [changing, setChanging] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const screens = screensFor(project);
+  const screenCount = screens.length;
+  const rotating = !paused && !reducedMotion && screenCount > 1;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!rotating) return;
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setChanging(true);
+      onScreenChange((screenIndex + 1) % screenCount);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [rotating, screenIndex, screenCount, onScreenChange]);
   const changeScreen = (index: number) => {
     setChanging(true);
     onScreenChange(index);
   };
-  const screens = screensFor(project);
   const active = screens[screenIndex] || screens[0];
   const step = (direction: number) =>
     screens.length > 1 &&
@@ -117,9 +139,22 @@ export function ProjectStage({
         </div>
       )}
       <div className={styles.stageFooter}>
-        <p aria-live="polite">{active?.caption}</p>
+        <p aria-live={rotating ? "off" : "polite"}>{active?.caption}</p>
         {screens.length > 1 && (
           <div className={styles.screenArrows}>
+            {!reducedMotion && (
+              <button
+                type="button"
+                onClick={() => setPaused(!paused)}
+                aria-label={
+                  paused
+                    ? "Reanudar rotación automática"
+                    : "Pausar rotación automática"
+                }
+              >
+                {paused ? <Play size={16} /> : <Pause size={16} />}
+              </button>
+            )}
             <button onClick={() => step(-1)} aria-label="Pantalla anterior">
               <ArrowLeft size={17} />
             </button>

@@ -20,6 +20,17 @@ import { publishedProjects } from "@/content/projects";
 import { contactReady, privacyUrl } from "@/lib/contact";
 export const dynamic = "force-dynamic";
 const manifestoIcons = [ArrowUpRight, Plus, RefreshCw];
+function SectionLabel({ label, extra }: { label: string; extra?: string }) {
+  return (
+    <p className="eyebrow">
+      <span className="section-index marker-number">{label.slice(0, 2)}</span>
+      <span>
+        {label.slice(2).trim()}
+        {extra && ` · ${extra}`}
+      </span>
+    </p>
+  );
+}
 export default function Home() {
   return (
     <>
@@ -92,7 +103,7 @@ export default function Home() {
           aria-labelledby="work-title"
         >
           <div className="section-topline">
-            <p className="eyebrow">{copy.work.label} · NUESTROS PROYECTOS</p>
+            <SectionLabel label={copy.work.label} extra="NUESTROS PROYECTOS" />
             <span className="small-note">IDEAS → REALIDAD</span>
           </div>
           <div className="section-heading">
@@ -115,7 +126,7 @@ export default function Home() {
         >
           <div className="container section">
             <div className="section-topline">
-              <p className="eyebrow">{copy.services.label}</p>
+              <SectionLabel label={copy.services.label} />
               <span className="small-note">PENSADO PARA TU NEGOCIO</span>
             </div>
             <div className="section-heading">
@@ -139,7 +150,7 @@ export default function Home() {
           aria-labelledby="about-title"
         >
           <div className="section-topline">
-            <p className="eyebrow">{copy.about.label}</p>
+            <SectionLabel label={copy.about.label} />
             <span className="small-note">MADRID, ESPAÑA</span>
           </div>
           <div className="about-grid">
@@ -179,7 +190,7 @@ export default function Home() {
         >
           <div className="container">
             <div className="section-topline">
-              <p className="eyebrow">{copy.process.label}</p>
+              <SectionLabel label={copy.process.label} />
               <span className="small-note">CONTIGO, EN CADA PASO</span>
             </div>
             <div className="section-heading">
@@ -213,7 +224,7 @@ export default function Home() {
           aria-labelledby="technology-title"
         >
           <div className="tech-lead">
-            <p className="eyebrow">{copy.technology.label}</p>
+            <SectionLabel label={copy.technology.label} />
             <h2 id="technology-title">
               Built for
               <br />
@@ -233,7 +244,7 @@ export default function Home() {
           aria-labelledby="ecosystem-title"
         >
           <div className="container">
-            <p className="eyebrow">{copy.ecosystem.label}</p>
+            <SectionLabel label={copy.ecosystem.label} />
             <div className="ecosystem-heading">
               <h2 id="ecosystem-title">
                 Tu negocio evoluciona.
@@ -262,7 +273,7 @@ export default function Home() {
           aria-labelledby="contact-title"
         >
           <div className="contact-intro">
-            <p className="eyebrow">{copy.contact.label}</p>
+            <SectionLabel label={copy.contact.label} />
             <h2 id="contact-title">
               Let&apos;s build
               <br />

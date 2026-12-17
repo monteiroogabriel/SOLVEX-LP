@@ -123,6 +123,7 @@ export function EcosystemNetwork() {
         const Icon = icons[index];
         return (
           <article className={styles.pillar} key={title}>
+            <span className={`${styles.number} marker-number`} aria-hidden="true">0{index + 1}</span>
             <span className={styles.icon} aria-hidden="true">
               <Icon size={24} strokeWidth={1.45} />
             </span>
