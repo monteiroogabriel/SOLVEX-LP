@@ -2,29 +2,24 @@ import {
   ArrowUpRight,
   ArrowDown,
   Plus,
-  Gauge,
-  Blocks,
-  ShieldCheck,
-  Sparkles,
-  Globe2,
-  Link2,
   RefreshCw,
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HeroScene } from "@/components/HeroScene";
 import { AboutManifesto, AboutMark } from "@/components/AboutMark";
+import { ProcessTrack } from "@/components/ProcessTrack";
+import { TechnologyShowcase } from "@/components/TechnologyShowcase";
+import { EcosystemNetwork } from "@/components/EcosystemNetwork";
 import { ServicesShowcase } from "@/components/ServicesShowcase";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
 import projectStyles from "@/components/ProjectExplorer.module.css";
 import { ContactForm } from "@/components/ContactForm";
-import { copy, processSteps, principles, pillars } from "@/content/es";
+import { copy, processSteps } from "@/content/es";
 import { publishedProjects } from "@/content/projects";
 import { contactReady, privacyUrl } from "@/lib/contact";
 export const dynamic = "force-dynamic";
-const principleIcons = [Gauge, Blocks, ShieldCheck, Sparkles];
 const manifestoIcons = [ArrowUpRight, Plus, RefreshCw];
-const pillarIcons = [Globe2, Blocks, Link2, RefreshCw];
 export default function Home() {
   return (
     <>
@@ -194,7 +189,7 @@ export default function Home() {
               </h2>
               <p>{copy.process.description}</p>
             </div>
-            <div className="process-track">
+            <ProcessTrack>
               {processSteps.map((step, i) => (
                 <article className="process-step" key={step.phase}>
                   <div className="step-top">
@@ -202,12 +197,14 @@ export default function Home() {
                     <span>{step.phase}</span>
                     <ArrowUpRight size={18} />
                   </div>
-                  <div className="step-node" />
+                  <div className="step-node" aria-hidden="true">
+                    <span className="step-signal" />
+                  </div>
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                 </article>
               ))}
-            </div>
+            </ProcessTrack>
             <p className="process-closing">{copy.process.closing}</p>
           </div>
         </section>
@@ -222,26 +219,14 @@ export default function Home() {
               <br />
               what&apos;s <span className="accent">next.</span>
             </h2>
-            <p>{copy.technology.description}</p>
-            <span className="technology-closing">
-              {copy.technology.closing}
-            </span>
+            <div className="technology-intro">
+              <p>{copy.technology.description}</p>
+              <span className="technology-closing">
+                {copy.technology.closing}
+              </span>
+            </div>
           </div>
-          <div className="principles">
-            {principles.map((item, i) => {
-              const Icon = principleIcons[i];
-              return (
-                <article key={item.title}>
-                  <Icon size={28} strokeWidth={1.3} />
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                  <span className="principle-index">0{i + 1}</span>
-                </article>
-              );
-            })}
-          </div>
+          <TechnologyShowcase />
         </section>
         <section
           className="ecosystem-section section"
@@ -261,18 +246,7 @@ export default function Home() {
               </h2>
               <p>{copy.ecosystem.description}</p>
             </div>
-            <div className="ecosystem-pillars">
-              {pillars.map((pillar, i) => {
-                const Icon = pillarIcons[i];
-                return (
-                  <article key={pillar.title}>
-                    <Icon size={25} strokeWidth={1.4} />
-                    <h3>{pillar.title}</h3>
-                    <p>{pillar.description}</p>
-                  </article>
-                );
-              })}
-            </div>
+            <EcosystemNetwork />
             <div className="ecosystem-closing">
               <span>{copy.ecosystem.closing}</span>
               <a href="#contacto" className="text-link">

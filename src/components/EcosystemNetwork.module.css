@@ -1,0 +1,331 @@
+.network {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template:
+    "presence hub systems" 1fr
+    "integrations hub evolution" 1fr
+    / minmax(0, 1fr) minmax(182px, 0.9fr) minmax(0, 1fr);
+  gap: 18px 0;
+  margin-top: clamp(42px, 6vw, 82px);
+}
+
+.hub {
+  grid-area: hub;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: radial-gradient(ellipse at center, #93c52e26, transparent 70%);
+}
+
+.core {
+  position: relative;
+  display: grid;
+  width: min(58%, 234px);
+  min-width: 124px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #d5f45136;
+  border-radius: 50%;
+}
+
+.core::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border: 1px solid #d5f45124;
+  border-radius: 50%;
+}
+
+.coreFace {
+  position: relative;
+  display: grid;
+  width: 76%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #d5f45145;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #333e21, #151b10 72%);
+  box-shadow:
+    inset 0 0 24px #a5cd2d16,
+    0 0 32px #14190ea6;
+}
+
+.coreFace img {
+  width: 51%;
+  height: auto;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 0 12px #daff3640);
+}
+
+.orbit {
+  position: absolute;
+  inset: -7%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0 6%,
+    #e6ff88a0 13%,
+    #daff3625 20%,
+    transparent 26% 57%,
+    #daff363d 67%,
+    transparent 74%
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 1px),
+    #000 calc(100% - 0.5px)
+  );
+  transform: rotate(var(--orbit-angle, 0deg));
+}
+
+.branches {
+  position: absolute;
+  inset: 0;
+}
+
+.branch,
+.trace {
+  position: absolute;
+  border: solid #d5f45140;
+  border-width: 0;
+}
+
+.branch {
+  width: 50%;
+  height: calc(25% + 4.5px);
+}
+
+.branch:nth-child(odd) {
+  left: 0;
+  --trace-start: inset(0 0 0 100%);
+}
+.branch:nth-child(even) {
+  right: 0;
+  --trace-start: inset(0 100% 0 0);
+}
+.branch:nth-child(-n + 2) {
+  top: calc(25% - 4.5px);
+}
+.branch:nth-child(n + 3) {
+  bottom: calc(25% - 4.5px);
+}
+.branch:nth-child(1) {
+  border-width: 1px 1px 0 0;
+  border-top-right-radius: 35px;
+}
+.branch:nth-child(2) {
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 35px;
+}
+.branch:nth-child(3) {
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 35px;
+}
+.branch:nth-child(4) {
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 35px;
+}
+
+.trace {
+  inset: -1px;
+  border-width: inherit;
+  border-color: #e2ff86;
+  border-radius: inherit;
+  opacity: 0;
+}
+
+.pillar {
+  --lit: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  gap: clamp(12px, 1.5vw, 22px);
+  min-height: 158px;
+  padding: clamp(18px, 2.25vw, 33px);
+  border: 1px solid #c7e66430;
+  border-radius: 3px;
+  background: #171d11;
+}
+
+.pillar:nth-of-type(1) {
+  grid-area: presence;
+}
+.pillar:nth-of-type(2) {
+  grid-area: systems;
+}
+.pillar:nth-of-type(3) {
+  grid-area: integrations;
+}
+.pillar:nth-of-type(4) {
+  grid-area: evolution;
+}
+
+.pillar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, #d5f45120, transparent 68%);
+  opacity: var(--lit);
+}
+
+.pillar::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #b0c47c;
+  transform: translateY(-50%);
+}
+
+.pillar:nth-of-type(odd)::after {
+  right: -4px;
+}
+.pillar:nth-of-type(even)::after {
+  left: -4px;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  width: clamp(37px, 3.3vw, 47px);
+  aspect-ratio: 1;
+  place-items: center;
+  color: var(--lime);
+  border: 1px solid #d5f45145;
+  border-radius: 50%;
+  background: #222b18;
+}
+
+.pillarCopy {
+  position: relative;
+}
+
+.pillar h3 {
+  margin-bottom: 7px;
+  font-size: clamp(19px, 1.85vw, 27px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.pillar p {
+  color: #b4bea4;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pillar[data-lit] {
+    --lit: 1;
+    border-color: #d5f451a0;
+  }
+
+  .pillar[data-lit]::after {
+    background: #eaffaa;
+    box-shadow: 0 0 14px 3px #daff366b;
+  }
+
+  .pillar[data-lit] .icon {
+    border-color: #d5f451a0;
+    box-shadow: 0 0 19px #daff362c;
+  }
+
+  .pillar[data-lit] .icon svg {
+    transform: rotate(0) scale(1.09);
+  }
+
+  .pillar,
+  .pillar::after,
+  .icon {
+    transition:
+      border-color 360ms ease,
+      background-color 360ms ease,
+      box-shadow 360ms ease;
+  }
+
+  .pillar::before {
+    transition: opacity 400ms ease;
+  }
+
+  .icon svg {
+    transform: rotate(-15deg) scale(0.9);
+    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .network[data-active="0"] .branch:nth-child(1) .trace,
+  .network[data-active="1"] .branch:nth-child(2) .trace,
+  .network[data-active="2"] .branch:nth-child(3) .trace,
+  .network[data-active="3"] .branch:nth-child(4) .trace {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px #daff36);
+    animation: trace-path 460ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+
+  @keyframes trace-path {
+    from {
+      clip-path: var(--trace-start);
+    }
+    to {
+      clip-path: inset(-4px);
+    }
+  }
+}
+
+@media (max-width: 930px) and (min-width: 761px) {
+  .pillar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .network {
+    grid-template:
+      "hub"
+      "presence"
+      "systems"
+      "integrations"
+      "evolution"
+      / minmax(0, 1fr);
+    gap: 13px;
+    margin-top: 30px;
+  }
+
+  .hub {
+    min-height: 174px;
+  }
+  .core {
+    width: 124px;
+  }
+  .branches {
+    display: none;
+  }
+
+  .pillar {
+    min-height: 110px;
+    margin-left: 12px;
+    padding: 18px 16px;
+  }
+
+  .pillar:nth-of-type(n)::after {
+    left: -16px;
+    right: auto;
+  }
+
+  .network::before {
+    content: "";
+    position: absolute;
+    top: 174px;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(transparent, #d5f45150 12% 90%, transparent);
+  }
+}
