@@ -290,7 +290,7 @@ export default function Home() {
                 support.solvexlabs@gmail.com
                 <ArrowUpRight size={19} />
               </span>
-              <a className="whatsapp-contact button" href="https://wa.me/351910035263" target="_blank" rel="noreferrer" aria-label="Contactar a Solvex pelo WhatsApp">
+              <a className="whatsapp-contact button" href="https://wa.me/34910035263" target="_blank" rel="noreferrer" aria-label="Contactar a Solvex pelo WhatsApp">
                 <MessageCircle size={18} /> Falar pelo WhatsApp
               </a>
             </div>
@@ -303,7 +303,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
-      <a className="whatsapp-float" href="https://wa.me/351910035263" target="_blank" rel="noreferrer" aria-label="Abrir conversa no WhatsApp">
+      <a className="whatsapp-float" href="https://wa.me/34910035263" target="_blank" rel="noreferrer" aria-label="Abrir conversa no WhatsApp">
         <MessageCircle size={26} />
       </a>
     </>
