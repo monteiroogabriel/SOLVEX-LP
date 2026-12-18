@@ -286,10 +286,9 @@ export default function Home() {
             <div className="contact-email">
               <span>EL PRIMER PASO: UNA CONVERSACIÓN.</span>
               <span className="example-email">
-                hola@solvex.example
+                support.solvexlabs@gmail.com
                 <ArrowUpRight size={19} />
               </span>
-              <small>Correo de ejemplo · disponible próximamente</small>
             </div>
           </div>
           <ContactForm
