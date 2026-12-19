@@ -494,6 +494,11 @@
     "Falar com a Solvex pelo WhatsApp",
     "Contact Solvex on WhatsApp"
   ],
+  "Hola, he visto la web de Solvex y quiero hablar sobre un proyecto.": [
+    "Hola, he visto la web de Solvex y quiero hablar sobre un proyecto.",
+    "Olá, conheci a Solvex pelo site e gostaria de conversar sobre um projeto.",
+    "Hi, I found Solvex through your website and would like to discuss a project."
+  ],
   "Falar pelo WhatsApp": [
     "Hablar por WhatsApp",
     "Falar pelo WhatsApp",
@@ -1049,6 +1054,11 @@
     "Uma comunidade conectada aos serviços de que precisa.",
     "A community connected to the services it needs."
   ],
+  "Personas, profesionales y solicitudes se encuentran en una misma experiencia, desde la búsqueda hasta el contacto.": [
+    "Personas, profesionales y solicitudes se encuentran en una misma experiencia, desde la búsqueda hasta el contacto.",
+    "Pessoas, profissionais e solicitações ficam na mesma experiência, da busca ao contato.",
+    "People, professionals and service requests come together in one experience, from search to contact."
+  ],
   "Facilitar la conexión entre las personas de una comunidad y los profesionales que pueden ayudarlas.": [
     "Facilitar la conexión entre las personas de una comunidad y los profesionales que pueden ayudarlas.",
     "Facilitar o encontro entre quem precisa de um serviço e quem pode prestá-lo.",
@@ -1144,6 +1154,11 @@
     "Do primeiro envio ao acompanhamento da campanha.",
     "From the first send to campaign reporting."
   ],
+  "Cada campaña conecta su planificación con un informe de actividad, desde el mismo sistema.": [
+    "Cada campaña conecta su planificación con un informe de actividad, desde el mismo sistema.",
+    "Cada campanha conecta o planejamento a um relatório de atividade no mesmo sistema.",
+    "Each campaign connects its schedule to an activity report in the same system."
+  ],
   "Coordinar las listas de contactos, la preparación de los mensajes y el calendario de envíos, y poder consultar después qué ha ocurrido en cada campaña.": [
     "Coordinar las listas de contactos, la preparación de los mensajes y el calendario de envíos, y poder consultar después qué ha ocurrido en cada campaña.",
     "Organizar listas de contatos, preparar as mensagens, agendar os envios e acompanhar o resultado de cada campanha.",
@@ -1228,6 +1243,11 @@
     "Un portafolio que se recorre como una exposición.",
     "Um portfólio para percorrer como uma exposição.",
     "A portfolio you can walk through like an exhibition."
+  ],
+  "El recorrido presenta el trabajo y el proceso del estudio, con acceso directo a cada proyecto.": [
+    "El recorrido presenta el trabajo y el proceso del estudio, con acceso directo a cada proyecto.",
+    "O percurso apresenta os projetos e o processo do estúdio, com acesso direto a cada trabalho.",
+    "The experience presents the studio’s work and process, with direct access to each project."
   ],
   "Mostrar trabajos de distintas disciplinas y explicar el proceso del estudio en una sola página, con acceso rápido a cada proyecto.": [
     "Mostrar trabajos de distintas disciplinas y explicar el proceso del estudio en una sola página, con acceso rápido a cada proyecto.",
@@ -1348,6 +1368,11 @@
     "La gestión diaria de una barbería, desde un solo panel.",
     "A rotina da barbearia em um só painel.",
     "Daily barbershop operations in one dashboard."
+  ],
+  "Agenda, equipo e inventario se consultan desde un mismo panel, junto con la opción de reservas online.": [
+    "Agenda, equipo e inventario se consultan desde un mismo panel, junto con la opción de reservas online.",
+    "Agenda, equipe e estoque ficam no mesmo painel, que também oferece reservas online.",
+    "Appointments, staff and inventory are managed in one dashboard, alongside online booking."
   ],
   "Organizar citas, profesionales y productos y consultar la actividad diaria de la barbería.": [
     "Organizar citas, profesionales y productos y consultar la actividad diaria de la barbería.",

@@ -22,6 +22,7 @@ export type Project = {
   previewVideo?: string;
   url?: string;
   summary?: string;
+  outcome?: string;
   screens?: ProjectScreen[];
   challenge?: string;
   solution?: string;
@@ -41,6 +42,8 @@ export const projects: Project[] = [
     previewVideo: "/projects/hub-da-fe-preview.mp4",
     url: "https://hubdafe.vercel.app/",
     summary: "Una comunidad conectada. Los servicios, en un solo lugar.",
+    outcome:
+      "Personas, profesionales y solicitudes se encuentran en una misma experiencia, desde la búsqueda hasta el contacto.",
     challenge:
       "Facilitar la conexión entre las personas de una comunidad y los profesionales que pueden ayudarlas.",
     solution:
@@ -89,6 +92,8 @@ export const projects: Project[] = [
     previewVideo: "/projects/sendflush-preview.mp4",
     url: "https://sendflush.lovable.app/",
     summary: "Del primer envío al seguimiento de la campaña.",
+    outcome:
+      "Cada campaña conecta su planificación con un informe de actividad, desde el mismo sistema.",
     challenge:
       "Coordinar las listas de contactos, la preparación de los mensajes y el calendario de envíos, y poder consultar después qué ha ocurrido en cada campaña.",
     solution:
@@ -138,6 +143,8 @@ export const projects: Project[] = [
     previewVideo: "/projects/margem-scroll.mp4",
     url: "https://margen-lp.netlify.app/",
     summary: "Un portafolio que se recorre como una exposición.",
+    outcome:
+      "El recorrido presenta el trabajo y el proceso del estudio, con acceso directo a cada proyecto.",
     challenge:
       "Mostrar trabajos de distintas disciplinas y explicar el proceso del estudio en una sola página, con acceso rápido a cada proyecto.",
     solution:
@@ -170,6 +177,8 @@ export const projects: Project[] = [
     cover: "/projects/barberpro-dashboard.webp",
     previewVideo: "/projects/barberpro-preview.mp4",
     summary: "La gestión diaria de una barbería, desde un solo panel.",
+    outcome:
+      "Agenda, equipo e inventario se consultan desde un mismo panel, junto con la opción de reservas online.",
     challenge: "Organizar citas, profesionales y productos y consultar la actividad diaria de la barbería.",
     solution: "Un panel con agenda, gestión de equipo e inventario, junto con indicadores de servicios y facturación. Incluye una opción de agenda online compartida para reservas.",
     features: ["Agenda y reservas online", "Gestión de profesionales", "Inventario y ventas de productos"],
@@ -211,6 +220,7 @@ export function projectsFor(locale: Locale): Project[] {
     tags: project.tags.map(t),
     credit: t(project.credit),
     summary: project.summary && t(project.summary),
+    outcome: project.outcome && t(project.outcome),
     challenge: project.challenge && t(project.challenge),
     solution: project.solution && t(project.solution),
     features: project.features?.map(t),

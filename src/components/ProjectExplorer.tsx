@@ -61,6 +61,10 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
               aria-labelledby={`case-${project.slug}`}
             >
               <h3 id={`case-${project.slug}`}>{project.name}</h3>
+              <p className={styles.projectClassification}>
+                <span>{project.category}</span>
+                <span>{project.credit}</span>
+              </p>
               {image && (
                 <div className={styles.projectCover}>
                   {project.previewVideo ? (
@@ -83,6 +87,9 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                 </div>
               )}
               <p>{project.description}</p>
+              {project.outcome && (
+                <p className={styles.projectOutcome}>{project.outcome}</p>
+              )}
               <button
                 type="button"
                 className={styles.projectExpand}
@@ -148,6 +155,9 @@ function ProjectSummary({ project }: { project: Project }) {
         <span className={styles.summaryCredit}>{project.credit}</span>
         <h2>{project.summary || project.name}</h2>
         <p>{project.description}</p>
+        {project.outcome && (
+          <p className={styles.summaryOutcome}>{project.outcome}</p>
+        )}
         <div className={styles.tags}>
           {project.tags.map((tag) => (
             <span key={tag}>{tag}</span>

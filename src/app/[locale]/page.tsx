@@ -1,6 +1,7 @@
 import { translator } from "@/content/translator";
 import { pageLocale, type LocalePageProps } from "@/lib/page-locale";
 import { languageAlternates } from "@/lib/locale";
+import Image from "next/image";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -58,6 +59,9 @@ export default async function Home({ params }: LocalePageProps) {
     title: t(step.title),
     description: t(step.description),
   }));
+  const whatsappHref = `https://wa.me/34910035263?text=${encodeURIComponent(
+    t("Hola, he visto la web de Solvex y quiero hablar sobre un proyecto."),
+  )}`;
   return (
     <>
       <Header home />
@@ -305,7 +309,7 @@ export default async function Home({ params }: LocalePageProps) {
               </a>
               <a
                 className="whatsapp-contact button"
-                href="https://wa.me/34910035263"
+                href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={t("Contactar a Solvex pelo WhatsApp")}
@@ -324,12 +328,24 @@ export default async function Home({ params }: LocalePageProps) {
       <Footer locale={locale} />
       <a
         className="whatsapp-float"
-        href="https://wa.me/34910035263"
+        href={whatsappHref}
         target="_blank"
         rel="noreferrer"
-        aria-label={t("Abrir conversa no WhatsApp")}
+        aria-label={t("Falar pelo WhatsApp")}
       >
         <MessageCircle size={26} />
+        <span className="whatsapp-float-label">
+          <span className="whatsapp-float-mark" aria-hidden="true">
+            <Image
+              src="/brand/solvex-symbol.svg"
+              alt=""
+              width={17}
+              height={15}
+              className="whatsapp-float-mark-image"
+            />
+          </span>
+          {t("Falar pelo WhatsApp")}
+        </span>
       </a>
     </>
   );
