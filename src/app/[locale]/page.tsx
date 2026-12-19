@@ -302,21 +302,15 @@ export default async function Home({ params }: LocalePageProps) {
               >
                 support.solvexlabs@gmail.com
                 <ArrowUpRight size={19} />
-<<<<<<< HEAD:src/app/page.tsx
-              </span>
-              <a className="whatsapp-contact button" href="https://wa.me/34910035263" target="_blank" rel="noreferrer" aria-label="Contactar a Solvex pelo WhatsApp">
-                <MessageCircle size={18} /> Falar pelo WhatsApp
-=======
               </a>
               <a
                 className="whatsapp-contact button"
-                href="https://wa.me/351910035263"
+                href="https://wa.me/34910035263"
                 target="_blank"
                 rel="noreferrer"
                 aria-label={t("Contactar a Solvex pelo WhatsApp")}
               >
                 <MessageCircle size={18} /> {t("Falar pelo WhatsApp")}
->>>>>>> 3ddefd2 (feat: add new project case and language selector):src/app/[locale]/page.tsx
               </a>
             </div>
           </div>
@@ -327,19 +321,14 @@ export default async function Home({ params }: LocalePageProps) {
           <p className="contact-closing">{t(copy.contact.closing)}</p>
         </section>
       </main>
-<<<<<<< HEAD:src/app/page.tsx
-      <Footer />
-      <a className="whatsapp-float" href="https://wa.me/34910035263" target="_blank" rel="noreferrer" aria-label="Abrir conversa no WhatsApp">
-=======
       <Footer locale={locale} />
       <a
         className="whatsapp-float"
-        href="https://wa.me/351910035263"
+        href="https://wa.me/34910035263"
         target="_blank"
         rel="noreferrer"
         aria-label={t("Abrir conversa no WhatsApp")}
       >
->>>>>>> 3ddefd2 (feat: add new project case and language selector):src/app/[locale]/page.tsx
         <MessageCircle size={26} />
       </a>
     </>

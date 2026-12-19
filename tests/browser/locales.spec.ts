@@ -27,7 +27,7 @@ test("browser language, manual choice and shared links have the expected priorit
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Open a WhatsApp chat" }),
-  ).toHaveAttribute("href", "https://wa.me/351910035263");
+  ).toHaveAttribute("href", "https://wa.me/34910035263");
   await expect(
     page.locator('a[href="mailto:support.solvexlabs@gmail.com"]'),
   ).toBeVisible();
