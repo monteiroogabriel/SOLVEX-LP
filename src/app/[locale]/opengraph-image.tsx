@@ -1,10 +1,13 @@
+import { pageLocale, type LocalePageProps } from "@/lib/page-locale";
+import { translator } from "@/content/translator";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-export const alt = "Solvex — Technology. Creativity. Evolution.";
+export const alt = "Solvex";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export default async function OpenGraphImage() {
+export default async function OpenGraphImage({ params }: LocalePageProps) {
+  const t = translator(await pageLocale(params));
   const font = await readFile(
     join(process.cwd(), "src/app/fonts/SpaceGrotesk-Medium.ttf"),
   );
@@ -40,9 +43,9 @@ export default async function OpenGraphImage() {
           color: "#FFFFFF",
         }}
       >
-        <span>Technology.</span>
-        <span>Creativity.</span>
-        <span style={{ color: "#DAFF36" }}>Evolution.</span>
+        <span>{t("Technology.")}</span>
+        <span>{t("Creativity.")}</span>
+        <span style={{ color: "#DAFF36" }}>{t("Evolution.")}</span>
       </div>
       <div
         style={{
@@ -55,8 +58,8 @@ export default async function OpenGraphImage() {
           paddingTop: 20,
         }}
       >
-        <span>Independent Digital Solutions Company.</span>
-        <span>Madrid, Spain.</span>
+        <span>{t("Independent Digital Solutions Company.")}</span>
+        <span>{t("MADRID, ESPAÑA")}</span>
       </div>
     </div>,
     {

@@ -1,4 +1,6 @@
 "use client";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { serviceOptions, validateContact } from "@/lib/contact";
@@ -10,6 +12,11 @@ export function ContactForm({
   enabled: boolean;
   privacyUrl?: string;
 }) {
+  const locale = useLocale();
+  const t = translator(locale);
+  const sendError = t(
+    "No hemos podido enviar tu mensaje. Por favor, inténtalo de nuevo.",
+  );
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -44,7 +51,7 @@ export function ContactForm({
     });
     if (!result.ok) {
       setStatus("error");
-      setError(result.error);
+      setError(t(result.error));
       return;
     }
     setStatus("loading");
@@ -57,21 +64,17 @@ export function ContactForm({
         signal: AbortSignal.timeout(15000),
       });
       const body = await response.json();
-      if (!response.ok || body.ok !== true)
-        throw new Error(
-          body.error ||
-            "No hemos podido enviar tu mensaje. Por favor, inténtalo de nuevo.",
-        );
+      if (!response.ok || body.ok !== true) {
+        setStatus("error");
+        setError(typeof body.error === "string" ? t(body.error) : sendError);
+        return;
+      }
       setStatus("success");
       form.reset();
       setService("");
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setError(
-        err instanceof Error && err.name !== "TimeoutError"
-          ? err.message
-          : "No hemos podido enviar tu mensaje. Por favor, inténtalo de nuevo.",
-      );
+      setError(sendError);
     }
   }
   useEffect(() => {
@@ -81,50 +84,54 @@ export function ContactForm({
     <form
       className="contact-form"
       onSubmit={submit}
-      aria-label="Consulta sobre tu proyecto"
+      aria-label={t("Consulta sobre tu proyecto")}
     >
       <div className="form-grid">
         <label>
-          Nombre <span>*</span>
+          {t("Nombre")} <span>*</span>
           <input
             ref={firstField}
             name="name"
             autoComplete="name"
-            placeholder="Tu nombre"
+            placeholder={t("Tu nombre")}
             required
             minLength={2}
             maxLength={100}
           />
         </label>
         <label>
-          Empresa
+          {t("Empresa")}
           <input
             name="company"
             autoComplete="organization"
-            placeholder="Nombre de tu empresa"
+            placeholder={t("Nombre de tu empresa")}
             maxLength={160}
           />
         </label>
         <label className="full">
-          Correo electrónico <span>*</span>
+          {t("Correo electrónico")} <span>*</span>
           <input
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="tu@email.com"
+            placeholder={t("tu@email.com")}
             required
             maxLength={254}
           />
         </label>
         <div className="full">
-          <span className="form-field-label">¿Qué necesitas? <span>*</span></span>
+          <span className="form-field-label">
+            {t("¿Qué necesitas?")} <span>*</span>
+          </span>
           <ServiceDropdown value={service} onChange={setService} />
         </div>
         <label className="full">
-          Cuéntanos sobre tu proyecto <span>*</span>
+          {t("Cuéntanos sobre tu proyecto")} <span>*</span>
           <textarea
             name="message"
-            placeholder="Háblanos de tu idea, tus objetivos o el reto que quieres resolver…"
+            placeholder={t(
+              "Háblanos de tu idea, tus objetivos o el reto que quieres resolver…",
+            )}
             rows={3}
             minLength={10}
             maxLength={4000}
@@ -134,20 +141,22 @@ export function ContactForm({
       </div>
       <div className="form-trap" aria-hidden="true">
         <label>
-          Website
+          {t("Website")}
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       <label className="consent">
         <input name="privacy" type="checkbox" required disabled={!enabled} />
         <span>
-          He leído y acepto{" "}
+          {t("He leído y acepto")}{" "}
           {privacyUrl ? (
             <a href={privacyUrl} target="_blank" rel="noopener noreferrer">
-              la Política de Privacidad
+              {t("la Política de Privacidad")}
             </a>
           ) : (
-            <a href="/informacion/privacidad">la Política de Privacidad</a>
+            <a href={`/${locale}/informacion/privacidad`}>
+              {t("la Política de Privacidad")}
+            </a>
           )}
           .
         </span>
@@ -160,24 +169,25 @@ export function ContactForm({
         >
           {status === "loading" ? (
             <>
-              Enviando… <LoaderCircle className="spinner" size={18} />
+              {t("Enviando…")} <LoaderCircle className="spinner" size={18} />
             </>
           ) : status === "success" ? (
             <>
-              Consulta enviada <Check size={18} />
+              {t("Consulta enviada")} <Check size={18} />
             </>
           ) : (
             <>
-              Enviar consulta <ArrowUpRight size={18} />
+              {t("Enviar consulta")} <ArrowUpRight size={18} />
             </>
           )}
         </button>
-        <span className="form-required">* Campos obligatorios</span>
+        <span className="form-required">{t("* Campos obligatorios")}</span>
       </div>
       {!enabled && (
         <p className="form-availability">
-          El formulario estará disponible próximamente. Todavía no se envían
-          consultas.
+          {t(
+            "El formulario estará disponible próximamente. Todavía no se envían consultas.",
+          )}
         </p>
       )}
       <p
@@ -188,7 +198,9 @@ export function ContactForm({
         aria-live="polite"
       >
         {status === "success"
-          ? "¡Gracias por contactar con Solvex! Hemos recibido tu mensaje y nos pondremos en contacto contigo."
+          ? t(
+              "¡Gracias por contactar con Solvex! Hemos recibido tu mensaje y nos pondremos en contacto contigo.",
+            )
           : status === "error"
             ? error
             : ""}

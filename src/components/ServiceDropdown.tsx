@@ -1,4 +1,6 @@
 "use client";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
@@ -12,6 +14,8 @@ export function ServiceDropdown({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const locale = useLocale();
+  const t = translator(locale);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -45,11 +49,11 @@ export function ServiceDropdown({
         aria-expanded={open}
         aria-controls="service-options"
         aria-haspopup="true"
-        aria-label={`¿Qué necesitas? ${value || "Selecciona una opción"}`}
+        aria-label={`${t("¿Qué necesitas?")} ${value ? t(value) : t("Selecciona una opción")}`}
         onClick={() => setOpen((current) => !current)}
       >
         <span className={value ? styles.selected : styles.placeholder}>
-          {value || "Selecciona una opción"}
+          {value ? t(value) : t("Selecciona una opción")}
         </span>
         <ChevronDown size={18} aria-hidden="true" />
       </button>
@@ -70,7 +74,7 @@ export function ServiceDropdown({
                   button.current?.focus();
                 }}
               >
-                <span>{option}</span>
+                <span>{t(option)}</span>
                 {value === option && <Check size={17} aria-hidden="true" />}
               </button>
             ))}

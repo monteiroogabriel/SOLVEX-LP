@@ -1,4 +1,6 @@
 "use client";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 
 import { useId, useState } from "react";
 import { Blocks, Gauge, ShieldCheck, Sparkles } from "lucide-react";
@@ -48,6 +50,8 @@ function TechnologyPhoto({
 }
 
 export function TechnologyShowcase() {
+  const locale = useLocale();
+  const t = translator(locale);
   const [active, setActive] = useState(0);
   const id = useId();
 
@@ -62,7 +66,7 @@ export function TechnologyShowcase() {
               data-selected={active === index}
               aria-hidden={active !== index}
             >
-              <TechnologyPhoto {...photo} />
+              <TechnologyPhoto {...photo} alt={t(photo.alt)} />
             </div>
           ))}
           <div className={styles.beam} />
@@ -70,7 +74,7 @@ export function TechnologyShowcase() {
         </div>
         <div className={styles.indicator} aria-hidden="true">
           {principles.map(({ title }, index) => (
-            <span key={title} data-selected={active === index} />
+            <span key={t(title)} data-selected={active === index} />
           ))}
         </div>
       </div>
@@ -78,7 +82,7 @@ export function TechnologyShowcase() {
         {principles.map(({ title, description }, index) => {
           const Icon = icons[index];
           return (
-            <article key={title} className={styles.principle}>
+            <article key={t(title)} className={styles.principle}>
               <button
                 type="button"
                 className={styles.select}
@@ -91,18 +95,14 @@ export function TechnologyShowcase() {
                   <Icon size={28} strokeWidth={1.4} />
                 </span>
                 <span className={styles.copy}>
-                  <span
-                    id={`${id}-title-${index}`}
-                    className={styles.title}
-                    lang="en"
-                  >
-                    {title}
+                  <span id={`${id}-title-${index}`} className={styles.title}>
+                    {t(title)}
                   </span>
                   <span
                     id={`${id}-description-${index}`}
                     className={styles.description}
                   >
-                    {description}
+                    {t(description)}
                   </span>
                 </span>
                 <span className={styles.index} aria-hidden="true">
@@ -111,7 +111,10 @@ export function TechnologyShowcase() {
               </button>
               {active === index && (
                 <div className={styles.mobilePhoto}>
-                  <TechnologyPhoto {...photographs[index]} />
+                  <TechnologyPhoto
+                    {...photographs[index]}
+                    alt={t(photographs[index].alt)}
+                  />
                 </div>
               )}
             </article>

@@ -1,4 +1,6 @@
 "use client";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Layers3, Workflow, LifeBuoy } from "lucide-react";
 import { services } from "@/content/es";
@@ -6,6 +8,8 @@ import styles from "./ServicesShowcase.module.css";
 const icons = [Layers3, Workflow, LifeBuoy];
 const labels = ["PRESENCIA DIGITAL", "SISTEMAS A MEDIDA", "EVOLUCIÓN CONTINUA"];
 export function ServicesShowcase() {
+  const locale = useLocale();
+  const t = translator(locale);
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(-1);
   useEffect(() => {
@@ -83,7 +87,7 @@ export function ServicesShowcase() {
     <div ref={root} className={styles.showcase} data-active={active}>
       <div className={styles.visual} aria-hidden="true">
         <div className={styles.visualTop}>
-          <span>THE SOLVEX APPROACH</span>
+          <span>{t("THE SOLVEX APPROACH")}</span>
           <span>{active < 0 ? "—" : `0${active + 1} / 03`}</span>
         </div>
         <div className={styles.art}>
@@ -98,8 +102,8 @@ export function ServicesShowcase() {
           </div>
         </div>
         <div className={styles.visualBottom}>
-          <strong>{active < 0 ? "" : labels[active]}</strong>
-          <span>BUILT TO EVOLVE ↗</span>
+          <strong>{active < 0 ? "" : t(labels[active])}</strong>
+          <span>{t("BUILT TO EVOLVE ↗")}</span>
         </div>
       </div>
       <div className={styles.items}>
@@ -115,7 +119,7 @@ export function ServicesShowcase() {
                 <span>0{i + 1} / 03</span>
                 <Icon size={28} strokeWidth={1.3} />
               </div>
-              <h3>{service.name}</h3>
+              <h3>{t(service.name)}</h3>
               <div
                 className={styles.mobileIllustration}
                 aria-hidden="true"
@@ -126,22 +130,22 @@ export function ServicesShowcase() {
                 }
               >
                 <div className={styles.mobileVisualTop}>
-                  <span>{labels[i]}</span>
+                  <span>{t(labels[i])}</span>
                   <span>0{i + 1} / 03</span>
                 </div>
                 <ServiceArtwork index={i} />
               </div>
               <div className={styles.itemContent}>
-                <p>{service.description}</p>
+                <p>{t(service.description)}</p>
                 <ul>
                   {service.specialties.map((text) => (
-                    <li key={text}>{text}</li>
+                    <li key={t(text)}>{t(text)}</li>
                   ))}
                 </ul>
                 <a
-                  href={`/?servicio=${encodeURIComponent(service.inquiry)}#contacto`}
+                  href={`/${locale}?servicio=${encodeURIComponent(service.inquiry)}#contacto`}
                 >
-                  Hablemos de tu proyecto <ArrowUpRight size={18} />
+                  {t("Hablemos de tu proyecto")} <ArrowUpRight size={18} />
                 </a>
               </div>
             </article>
@@ -153,6 +157,8 @@ export function ServicesShowcase() {
 }
 
 function ServiceArtwork({ index }: { index: number }) {
+  const locale = useLocale();
+  const t = translator(locale);
   if (index === 0)
     return (
       <div className={styles.webArt}>
@@ -173,9 +179,9 @@ function ServiceArtwork({ index }: { index: number }) {
           <Layers3 size={22} strokeWidth={1.2} />
         </div>
         <div className={styles.webCaption}>
-          DIGITAL
+          {t("DIGITAL")}
           <br />
-          EXPERIENCES
+          {t("EXPERIENCES")}
         </div>
       </div>
     );
@@ -185,9 +191,9 @@ function ServiceArtwork({ index }: { index: number }) {
         <div className={styles.systemCore}>
           <Workflow size={46} strokeWidth={1} />
           <span>
-            BUSINESS
+            {t("BUSINESS")}
             <br />
-            SYSTEMS
+            {t("SYSTEMS")}
           </span>
         </div>
         <i />

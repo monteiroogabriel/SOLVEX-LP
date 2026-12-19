@@ -1,4 +1,6 @@
 "use client";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 import { useEffect, useRef, useState } from "react";
 import { getHeroScrollFrame, getHeroScrollProgress } from "@/lib/hero-scroll";
 import styles from "./HeroScrollMotion.module.css";
@@ -8,6 +10,8 @@ type SceneController = {
   dispose: () => void;
 };
 export function HeroScene() {
+  const locale = useLocale();
+  const t = translator(locale);
   const artwork = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const controller = useRef<SceneController | null>(null);
@@ -210,7 +214,7 @@ export function HeroScene() {
         ref={artwork}
         className={`hero-art ${styles.motion}`}
         role="group"
-        aria-label="Símbolo tridimensional de Solvex"
+        aria-label={t("Símbolo tridimensional de Solvex")}
         data-paused={paused}
         data-ready={ready}
       >
@@ -233,7 +237,7 @@ export function HeroScene() {
         </div>
         <span className="art-coordinate art-coordinate-top">S / 01</span>
         <span className="art-coordinate art-coordinate-bottom">
-          SOLVE. CREATE. EVOLVE.
+          {t("SOLVE. CREATE. EVOLVE.")}
         </span>
       </div>
     </div>

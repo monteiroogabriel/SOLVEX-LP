@@ -1,19 +1,26 @@
 "use client";
+import type { Locale } from "@/lib/locale";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, Pause, Play } from "lucide-react";
 import type { Project, ProjectScreen } from "@/content/projects";
 import styles from "./ProjectExplorer.module.css";
-export function screensFor(project: Project): ProjectScreen[] {
+export function screensFor(
+  project: Project,
+  locale: Locale = "es",
+): ProjectScreen[] {
+  const t = translator(locale);
   return project.screens?.length
     ? project.screens
     : project.cover
       ? [
           {
             id: "inicio",
-            label: "Inicio",
+            label: t("Inicio"),
             src: project.cover,
-            alt: `Vista real de ${project.name}`,
+            alt: `${t("Vista real de")} ${project.name}`,
             caption: project.description,
           },
         ]
@@ -32,10 +39,12 @@ export function ProjectStage({
   onExpand?: () => void;
   compact?: boolean;
 }) {
+  const locale = useLocale();
+  const t = translator(locale);
   const [changing, setChanging] = useState(false);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const screens = screensFor(project);
+  const screens = screensFor(project, locale);
   const screenCount = screens.length;
   const rotating = !paused && !reducedMotion && screenCount > 1;
 
@@ -69,9 +78,10 @@ export function ProjectStage({
       className={`${styles.stage} ${compact ? styles.stageCompact : ""}`}
       data-project-stage=""
       role="region"
-      aria-label={`Vistas de ${project.name}`}
+      aria-label={`${t("Vistas de")} ${project.name}`}
       tabIndex={0}
       onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return;
         if (event.key === "ArrowRight") {
           event.preventDefault();
           step(1);
@@ -80,8 +90,7 @@ export function ProjectStage({
           event.preventDefault();
           step(-1);
         }
-        if (event.key === "Enter" && event.target === event.currentTarget)
-          onExpand?.();
+        if (event.key === "Enter") onExpand?.();
       }}
     >
       <div className={styles.stageTop}>
@@ -89,10 +98,12 @@ export function ProjectStage({
           <i />
           {project.name}
         </span>
-        <span>
-          {String(screenIndex + 1).padStart(2, "0")} /{" "}
-          {String(screens.length).padStart(2, "0")}
-        </span>
+        {!active?.videoSrc && (
+          <span>
+            {String(screenIndex + 1).padStart(2, "0")} /{" "}
+            {String(screens.length).padStart(2, "0")}
+          </span>
+        )}
       </div>
       {active && (
         <div className={styles.screenBed}>
@@ -112,28 +123,40 @@ export function ProjectStage({
               className={`${styles.screenImage} ${changing ? styles.screenChanging : ""}`}
               key={`${project.slug}-${active.id}`}
             >
-              <Image
-                src={active.src}
-                alt={active.alt}
-                width={1440}
-                height={1000}
-                sizes={
-                  compact
-                    ? "(max-width:760px) 90vw, 36vw"
-                    : "(max-width:760px) 92vw, 75vw"
-                }
-                priority={!compact}
-              />
+              {active.videoSrc ? (
+                <video
+                  src={active.videoSrc}
+                  poster={active.src}
+                  aria-label={active.alt}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                />
+              ) : (
+                <Image
+                  src={active.src}
+                  alt={active.alt}
+                  width={1440}
+                  height={1000}
+                  sizes={
+                    compact
+                      ? "(max-width:760px) 90vw, 36vw"
+                      : "(max-width:760px) 92vw, 75vw"
+                  }
+                  priority={!compact}
+                />
+              )}
             </div>
           </div>
           {onExpand && (
             <button
               className={styles.expandControl}
               onClick={onExpand}
-              aria-label={`Ampliar ${project.name}`}
+              aria-label={`${t("Ampliar")} ${project.name}`}
             >
               <Maximize2 size={17} />
-              <span>Ampliar proyecto</span>
+              <span>{t("Ampliar proyecto")}</span>
             </button>
           )}
         </div>
@@ -148,28 +171,37 @@ export function ProjectStage({
                 onClick={() => setPaused(!paused)}
                 aria-label={
                   paused
-                    ? "Reanudar rotación automática"
-                    : "Pausar rotación automática"
+                    ? t("Reanudar rotación automática")
+                    : t("Pausar rotación automática")
                 }
               >
                 {paused ? <Play size={16} /> : <Pause size={16} />}
               </button>
             )}
-            <button onClick={() => step(-1)} aria-label="Pantalla anterior">
+            <button
+              onClick={() => step(-1)}
+              aria-label={t("Pantalla anterior")}
+            >
               <ArrowLeft size={17} />
             </button>
-            <button onClick={() => step(1)} aria-label="Pantalla siguiente">
+            <button
+              onClick={() => step(1)}
+              aria-label={t("Pantalla siguiente")}
+            >
               <ArrowRight size={17} />
             </button>
           </div>
         )}
       </div>
       {screens.length > 1 && (
-        <div className={styles.screenTabs} aria-label="Pantallas del proyecto">
+        <div
+          className={styles.screenTabs}
+          aria-label={t("Pantallas del proyecto")}
+        >
           {screens.map((screen, i) => (
             <button
               key={screen.id}
-              aria-label={`Ver pantalla: ${screen.label}`}
+              aria-label={`${t("Ver pantalla:")} ${screen.label}`}
               aria-pressed={i === screenIndex}
               onClick={() => changeScreen(i)}
             >

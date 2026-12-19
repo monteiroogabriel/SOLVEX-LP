@@ -1,3 +1,5 @@
+import { translator } from "@/content/translator";
+import { pageLocale } from "@/lib/page-locale";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -9,19 +11,23 @@ const titles: Record<string, string> = {
   privacidad: "Política de privacidad",
   cookies: "Política de cookies",
 };
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string; locale: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(titles).map((slug) => ({ slug }));
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await pageLocale(params);
+  const t = translator(locale);
   const { slug } = await params;
   return {
-    title: titles[slug] || "Información",
+    title: t(titles[slug] || "Información"),
     robots: { index: false, follow: true },
   };
 }
 export default async function InformationPage({ params }: Props) {
+  const locale = await pageLocale(params);
+  const t = translator(locale);
   const { slug } = await params;
   const title = titles[slug];
   if (!title) notFound();
@@ -29,27 +35,28 @@ export default async function InformationPage({ params }: Props) {
     <>
       <Header />
       <main id="contenido" className="container inner-page legal-page">
-        <Link href="/" className="text-link">
+        <Link href={`/${locale}`} className="text-link">
           <ArrowLeft size={16} />
-          Volver al inicio
+          {t("Volver al inicio")}
         </Link>
-        <p className="eyebrow">INFORMACIÓN</p>
+        <p className="eyebrow">{t("INFORMACIÓN")}</p>
         <h1>
-          {title}
+          {t(title)}
           <span className="accent">.</span>
         </h1>
-        <p className="legal-status">Pendiente de publicación</p>
+        <p className="legal-status">{t("Pendiente de publicación")}</p>
         <p className="lead">
-          Esta información estará disponible cuando se hayan confirmado los
-          datos de la empresa y revisado los textos correspondientes.
+          {t(
+            "Esta información estará disponible cuando se hayan confirmado los datos de la empresa y revisado los textos correspondientes.",
+          )}
         </p>
         <p className="muted">
-          El formulario de contacto permanecerá desactivado hasta que la
-          política de privacidad esté disponible. No se aceptan consultas a
-          través de ese formulario mientras tanto.
+          {t(
+            "El formulario de contacto permanecerá desactivado hasta que la política de privacidad esté disponible. No se aceptan consultas a través de ese formulario mientras tanto.",
+          )}
         </p>
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

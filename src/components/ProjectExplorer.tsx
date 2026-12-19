@@ -1,4 +1,6 @@
 "use client";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Plus, X, Maximize2, Check } from "lucide-react";
 import type { Project } from "@/content/projects";
@@ -6,6 +8,8 @@ import { ProjectStage } from "./ProjectStage";
 import styles from "./ProjectExplorer.module.css";
 
 export function ProjectExplorer({ projects }: { projects: Project[] }) {
+  const locale = useLocale();
+  const t = translator(locale);
   const [selected, setSelected] = useState(0);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [screen, setScreen] = useState(0);
@@ -183,7 +187,9 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
   }, [modal, projects]);
   if (!active)
     return (
-      <p className={styles.empty}>Pronto compartiremos nuevos proyectos.</p>
+      <p className={styles.empty}>
+        {t("Pronto compartiremos nuevos proyectos.")}
+      </p>
     );
   const open = (index: number) => {
     origin.current =
@@ -211,7 +217,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
               <h3 className={styles.indexTitle}>
                 <button
                   className={styles.rowTrigger}
-                  aria-label={`${isExpanded ? "Cerrar resumen de" : "Ver resumen de"} ${project.name}`}
+                  aria-label={`${isExpanded ? t("Cerrar resumen de") : t("Ver resumen de")} ${project.name}`}
                   data-project-trigger={project.slug}
                   aria-expanded={isExpanded}
                   aria-controls={`project-detail-${project.slug}`}
@@ -237,7 +243,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                   </span>
                   <span className={styles.rowExpand}>
                     <span aria-hidden="true">
-                      {isExpanded ? "Cerrar resumen" : "Ver resumen"}
+                      {isExpanded ? t("Cerrar resumen") : t("Ver resumen")}
                     </span>
                     <Plus size={19} aria-hidden="true" />
                   </span>
@@ -259,7 +265,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                     </div>
                     <div className={styles.rowActions}>
                       <button onClick={() => open(i)}>
-                        Ampliar proyecto
+                        {t("Ampliar proyecto")}
                         <Maximize2 size={16} />
                       </button>
                     </div>
@@ -283,13 +289,17 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
           <div className={styles.dialogContent}>
             <header className={styles.dialogHeader}>
               <div>
-                <span className={styles.dialogEyebrow}>PROJECT IN FOCUS</span>
-                <h2 id="project-dialog-title">{active.name} — En detalle</h2>
+                <span className={styles.dialogEyebrow}>
+                  {t("PROJECT IN FOCUS")}
+                </span>
+                <h2 id="project-dialog-title">
+                  {active.name} {t("— En detalle")}
+                </h2>
               </div>
               <button
                 onClick={close}
                 className={styles.closeDialog}
-                aria-label="Cerrar proyecto"
+                aria-label={t("Cerrar proyecto")}
               >
                 <X size={25} />
               </button>
@@ -309,6 +319,8 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
   );
 }
 function ProjectSummary({ project }: { project: Project }) {
+  const locale = useLocale();
+  const t = translator(locale);
   return (
     <div className={styles.projectSummary}>
       <div className={styles.summaryIntro}>
@@ -323,11 +335,11 @@ function ProjectSummary({ project }: { project: Project }) {
       </div>
       <div className={styles.summaryDetails}>
         <div>
-          <span>EL RETO</span>
+          <span>{t("EL RETO")}</span>
           <p>{project.challenge || project.description}</p>
         </div>
         <div>
-          <span>LA SOLUCIÓN</span>
+          <span>{t("LA SOLUCIÓN")}</span>
           <p>{project.solution || project.description}</p>
         </div>
         {Boolean(project.features?.length) && (
@@ -348,7 +360,7 @@ function ProjectSummary({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className="text-link"
             >
-              Visitar web
+              {t("Visitar web")}
               <ArrowUpRight size={17} />
             </a>
           )}

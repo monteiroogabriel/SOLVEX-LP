@@ -1,4 +1,6 @@
 "use client";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 
 import { useEffect, useRef } from "react";
 import { Blocks, Globe2, Link2, RefreshCw } from "lucide-react";
@@ -9,6 +11,8 @@ const icons = [Globe2, Blocks, Link2, RefreshCw];
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 export function EcosystemNetwork() {
+  const locale = useLocale();
+  const t = translator(locale);
   const network = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -102,7 +106,7 @@ export function EcosystemNetwork() {
       <div className={styles.hub} aria-hidden="true">
         <div className={styles.branches}>
           {pillars.map(({ title }) => (
-            <span className={styles.branch} key={title}>
+            <span className={styles.branch} key={t(title)}>
               <span className={styles.trace} />
             </span>
           ))}
@@ -122,14 +126,19 @@ export function EcosystemNetwork() {
       {pillars.map(({ title, description }, index) => {
         const Icon = icons[index];
         return (
-          <article className={styles.pillar} key={title}>
-            <span className={`${styles.number} marker-number`} aria-hidden="true">0{index + 1}</span>
+          <article className={styles.pillar} key={t(title)}>
+            <span
+              className={`${styles.number} marker-number`}
+              aria-hidden="true"
+            >
+              0{index + 1}
+            </span>
             <span className={styles.icon} aria-hidden="true">
               <Icon size={24} strokeWidth={1.45} />
             </span>
             <div className={styles.pillarCopy}>
-              <h3 lang="en">{title}</h3>
-              <p>{description}</p>
+              <h3>{t(title)}</h3>
+              <p>{t(description)}</p>
             </div>
           </article>
         );

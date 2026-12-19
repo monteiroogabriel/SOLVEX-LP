@@ -1,9 +1,14 @@
 "use client";
+import { LanguageSelectorDropdown } from "@/components/ui/language-selector-dropdown";
+import { translator } from "@/content/translator";
+import { useLocale } from "@/lib/locale-context";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/content/es";
 export function Header({ home = false }: { home?: boolean }) {
+  const locale = useLocale();
+  const t = translator(locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(!home);
@@ -32,11 +37,19 @@ export function Header({ home = false }: { home?: boolean }) {
       window.removeEventListener("resize", update);
     };
   }, [home]);
-  const href = (value: string) => (home ? value : `/${value}`);
+  const href = (value: string) => (home ? value : `/${locale}${value}`);
   return (
-    <header className="site-header" data-scrolled={scrolled} data-compact={compact}>
+    <header
+      className="site-header"
+      data-scrolled={scrolled}
+      data-compact={compact}
+    >
       <div className="header-inner">
-        <a href={href("#inicio")} aria-label="Solvex — Inicio" className="brand">
+        <a
+          href={href("#inicio")}
+          aria-label={t("Solvex — Inicio")}
+          className="brand"
+        >
           <Image
             src="/brand/solvex-logo.svg"
             width={560}
@@ -45,20 +58,23 @@ export function Header({ home = false }: { home?: boolean }) {
             priority
           />
         </a>
-        <nav className="desktop-nav" aria-label="Navegación principal">
+        <nav className="desktop-nav" aria-label={t("Navegación principal")}>
           {navigation.map((item) => (
             <a href={href(item.href)} key={item.href}>
-              {item.label}
+              {t(item.label)}
             </a>
           ))}
         </nav>
-        <a className="button button-small header-cta" href={href("#contacto")}>
-          Hablemos <ArrowUpRight size={17} />
-        </a>
+        <div className="header-actions">
+          <LanguageSelectorDropdown locale={locale} label={t("Idioma")} />
+          <a className="button button-small header-cta" href={href("#contacto")}>
+            {t("Hablemos")} <ArrowUpRight size={17} />
+          </a>
+        </div>
         <button
           ref={button}
           className="menu-toggle"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-label={open ? t("Cerrar menú") : t("Abrir menú")}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen(!open)}
@@ -69,7 +85,7 @@ export function Header({ home = false }: { home?: boolean }) {
       <nav
         id="mobile-menu"
         className="mobile-nav"
-        aria-label="Navegación móvil"
+        aria-label={t("Navegación móvil")}
         hidden={!open}
       >
         {navigation.map((item) => (
@@ -78,7 +94,7 @@ export function Header({ home = false }: { home?: boolean }) {
             key={item.href}
             onClick={() => setOpen(false)}
           >
-            {item.label}
+            {t(item.label)}
             <ArrowUpRight size={24} />
           </a>
         ))}

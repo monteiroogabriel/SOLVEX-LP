@@ -1,7 +1,11 @@
+import type { Locale } from "@/lib/locale";
+import { translator } from "./translator";
+
 export type ProjectScreen = {
   id: string;
   label: string;
   src: string;
+  videoSrc?: string;
   alt: string;
   caption: string;
 };
@@ -12,12 +16,7 @@ export type Project = {
   category: string;
   description: string;
   tags: string[];
-  credit:
-    | "Proyecto para cliente"
-    | "Proyecto de Solvex"
-    | "Proyecto propio"
-    | "Trabajo anterior del equipo"
-    | "Proyecto conceptual";
+  credit: string;
   published: boolean;
   cover?: string;
   url?: string;
@@ -124,6 +123,39 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "margem",
+    name: "Margem",
+    category: "Landing Page · Portfolio",
+    description:
+      "Una landing page para un estudio ficticio de diseño de marcas en Ciudad de México. Reúne proyectos de identidad visual, empaque, diseño editorial y producto digital.",
+    tags: ["Landing page", "Three.js", "Diseño interactivo"],
+    credit: "Proyecto conceptual",
+    published: true,
+    cover: "/projects/margem.webp",
+    url: "https://margen-lp.netlify.app/",
+    summary: "Un portafolio que se recorre como una exposición.",
+    challenge:
+      "Mostrar trabajos de distintas disciplinas y explicar el proceso del estudio en una sola página, con acceso rápido a cada proyecto.",
+    solution:
+      "El desplazamiento guía al visitante por un túnel 3D con cuatro proyectos destacados. Una secuencia visual presenta el proceso de diseño y un índice filtrable permite abrir cada ficha directamente.",
+    features: [
+      "Túnel 3D con cuatro proyectos destacados",
+      "Proceso de diseño en cuatro etapas",
+      "Índice de proyectos filtrable por disciplina",
+    ],
+    screens: [
+      {
+        id: "recorrido",
+        label: "Recorrido en vídeo",
+        src: "/projects/margem.webp",
+        videoSrc: "/projects/margem-scroll.mp4",
+        alt: "Recorrido por la landing page de Margem",
+        caption:
+          "Al desplazarse, la cámara atraviesa el túnel 3D y se detiene en los proyectos destacados antes de llegar al método del estudio y al índice.",
+      },
+    ],
+  },
+  {
     slug: "proyecto-web",
     name: "A definir",
     category: "Web Development",
@@ -145,3 +177,24 @@ export const projects: Project[] = [
 export const publishedProjects = projects.filter(
   (project) => project.published,
 );
+
+export function projectsFor(locale: Locale): Project[] {
+  const t = translator(locale);
+  return publishedProjects.map((project) => ({
+    ...project,
+    category: t(project.category),
+    description: t(project.description),
+    tags: project.tags.map(t),
+    credit: t(project.credit),
+    summary: project.summary && t(project.summary),
+    challenge: project.challenge && t(project.challenge),
+    solution: project.solution && t(project.solution),
+    features: project.features?.map(t),
+    screens: project.screens?.map((screen) => ({
+      ...screen,
+      label: t(screen.label),
+      alt: t(screen.alt),
+      caption: t(screen.caption),
+    })),
+  }));
+}
