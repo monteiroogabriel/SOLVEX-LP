@@ -19,6 +19,7 @@ export type Project = {
   credit: string;
   published: boolean;
   cover?: string;
+  previewVideo?: string;
   url?: string;
   summary?: string;
   screens?: ProjectScreen[];
@@ -37,6 +38,7 @@ export const projects: Project[] = [
     credit: "Proyecto para cliente",
     published: true,
     cover: "/projects/hub-da-fe.webp",
+    previewVideo: "/projects/hub-da-fe-preview.mp4",
     url: "https://hubdafe.vercel.app/",
     summary: "Una comunidad conectada. Los servicios, en un solo lugar.",
     challenge:
@@ -84,6 +86,7 @@ export const projects: Project[] = [
     credit: "Proyecto de Solvex",
     published: true,
     cover: "/projects/sendflush.webp",
+    previewVideo: "/projects/sendflush-preview.mp4",
     url: "https://sendflush.lovable.app/",
     summary: "Del primer envío al seguimiento de la campaña.",
     challenge:
@@ -132,6 +135,7 @@ export const projects: Project[] = [
     credit: "Proyecto conceptual",
     published: true,
     cover: "/projects/margem.webp",
+    previewVideo: "/projects/margem-scroll.mp4",
     url: "https://margen-lp.netlify.app/",
     summary: "Un portafolio que se recorre como una exposición.",
     challenge:
@@ -153,6 +157,26 @@ export const projects: Project[] = [
         caption:
           "Al desplazarse, la cámara atraviesa el túnel 3D y se detiene en los proyectos destacados antes de llegar al método del estudio y al índice.",
       },
+    ],
+  },
+  {
+    slug: "barberpro",
+    name: "BarberPRO",
+    category: "Custom Software · Web Application",
+    description: "Un panel de gestión para barberías que reúne la agenda, el equipo, los productos y los indicadores de actividad en un mismo lugar.",
+    tags: ["Software a medida", "Gestión de citas", "Control de stock"],
+    credit: "Proyecto de Solvex",
+    published: true,
+    cover: "/projects/barberpro-dashboard.webp",
+    previewVideo: "/projects/barberpro-preview.mp4",
+    summary: "La gestión diaria de una barbería, desde un solo panel.",
+    challenge: "Organizar citas, profesionales y productos y consultar la actividad diaria de la barbería.",
+    solution: "Un panel con agenda, gestión de equipo e inventario, junto con indicadores de servicios y facturación. Incluye una opción de agenda online compartida para reservas.",
+    features: ["Agenda y reservas online", "Gestión de profesionales", "Inventario y ventas de productos"],
+    screens: [
+      { id: "panel", label: "Panel general", src: "/projects/barberpro-dashboard.webp", alt: "Panel de BarberPRO con indicadores y agenda del día", caption: "Resumen de la actividad diaria, facturación y próximos agendamientos en una cuenta de demostración." },
+      { id: "agenda", label: "Agenda", src: "/projects/barberpro-agenda.webp", alt: "Agenda de BarberPRO con filtros y acceso a la reserva online", caption: "La agenda permite consultar citas, aplicar filtros y acceder a la reserva online compartida." },
+      { id: "productos", label: "Productos", src: "/projects/barberpro-produtos.webp", alt: "Pantalla de productos de BarberPRO con inventario de demostración", caption: "El inventario muestra existencias, alertas de reposición y datos de venta con productos de ejemplo." },
     ],
   },
   {
