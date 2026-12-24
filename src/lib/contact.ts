@@ -11,7 +11,6 @@ export type ContactData = {
   company: string;
   phone: string;
   instagram: string;
-  email: string;
   service: string;
   message: string;
   privacy: true;
@@ -44,7 +43,6 @@ export function validateContact(
     company: [1, 160],
     phone: [8, 24],
     instagram: [0, 31],
-    email: [3, 254],
     service: [1, 60],
     message: [10, 4000],
     website: [0, 200],
@@ -78,15 +76,12 @@ export function validateContact(
       error: "Incluye el código de país en el teléfono, por ejemplo +34.",
     };
   if (
-    !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email) ||
-    /[\r\n]/.test(data.email) ||
     !serviceOptions.includes(data.service as (typeof serviceOptions)[number]) ||
     value.privacy !== true
   )
     return {
       ok: false,
-      error:
-        "Revisa tu correo, selecciona un servicio y acepta la política de privacidad.",
+      error: "Selecciona un servicio y acepta la política de privacidad.",
     };
   return { ok: true, data: { ...data, privacy: true } as ContactData };
 }

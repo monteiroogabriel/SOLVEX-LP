@@ -6,7 +6,6 @@ const valid = {
   name: "María García",
   company: "Estudio García",
   phone: "+34 600 000 000",
-  email: "maria@example.com",
   service: "Página web",
   message: "Queremos renovar la web de nuestro estudio.",
   privacy: true,
@@ -31,9 +30,8 @@ test("Instagram es opcional, se normaliza con arroba y rechaza usuarios inválid
   for (const instagram of ["@a/b", "@@solvex", "@" + "a".repeat(31), {}])
     assert.equal(validateContact({ ...valid, instagram }).ok, false);
 });
-test("rechaza correo inválido, consentimiento ausente y mensajes excesivos", () => {
+test("rechaza consentimiento ausente y mensajes excesivos", () => {
   for (const change of [
-    { email: "incorrecto" },
     { privacy: false },
     { message: "x".repeat(4001) },
     { service: "inventado" },
@@ -50,7 +48,7 @@ test("rechaza payloads nulos, arrays y campos que no son texto", () => {
     null,
     [],
     "hello",
-    { ...valid, email: {} },
+    { ...valid, phone: {} },
     { ...valid, message: 1 },
   ])
     assert.equal(validateContact(payload).ok, false);
