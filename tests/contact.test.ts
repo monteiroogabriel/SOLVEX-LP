@@ -5,6 +5,7 @@ import { validateContact, contactReady } from "../src/lib/contact";
 const valid = {
   name: "María García",
   company: "Estudio García",
+  phone: "+34 600 000 000",
   email: "maria@example.com",
   service: "Página web",
   message: "Queremos renovar la web de nuestro estudio.",
@@ -24,6 +25,8 @@ test("rechaza correo inválido, consentimiento ausente y mensajes excesivos", ()
     { service: "inventado" },
     { name: 42 },
     { company: [] },
+    { company: "" },
+    { phone: "600000000" },
   ]) {
     assert.equal(validateContact({ ...valid, ...change }).ok, false);
   }
@@ -42,26 +45,23 @@ test("no habilita la recogida de datos sin política aprobada y proveedor comple
   assert.equal(contactReady({}), false);
   assert.equal(
     contactReady({
-      RESEND_API_KEY: "key",
-      CONTACT_FROM: "from@example.com",
-      CONTACT_TO: "to@example.com",
+      CRM_LEADS_API_KEY: "key",
+      CRM_LEADS_URL: "https://os.example/api/site/leads",
     }),
     false,
   );
   assert.equal(
     contactReady({
-      RESEND_API_KEY: "key",
-      CONTACT_FROM: "from@example.com",
-      CONTACT_TO: "to@example.com",
+      CRM_LEADS_API_KEY: "key",
+      CRM_LEADS_URL: "https://os.example/api/site/leads",
       CONTACT_PRIVACY_URL: "https://example.com/privacidad",
     }),
     true,
   );
   assert.equal(
     contactReady({
-      RESEND_API_KEY: "key",
-      CONTACT_FROM: "from@example.com",
-      CONTACT_TO: "to@example.com",
+      CRM_LEADS_API_KEY: "key",
+      CRM_LEADS_URL: "https://os.example/api/site/leads",
       CONTACT_PRIVACY_URL: "javascript:alert(1)",
     }),
     false,

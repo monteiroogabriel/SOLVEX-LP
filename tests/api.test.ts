@@ -4,6 +4,8 @@ import { POST } from "../src/app/api/contact/route";
 const valid = {
   name: "María García",
   company: "Estudio",
+  phone: "+34 600 000 000",
+  submissionId: "6402e096-844c-4c8f-a32b-dc60b33820ca",
   email: "maria@example.com",
   service: "Página web",
   message: "Queremos renovar la web de nuestro estudio.",
@@ -43,16 +45,14 @@ test("bloquea origen ajeno y contenido que no es JSON", async () => {
 });
 test("la API valida, entrega al proveedor y distingue rechazos sin enviar correos reales", async (t) => {
   const keys = [
-    "RESEND_API_KEY",
-    "CONTACT_FROM",
-    "CONTACT_TO",
+    "CRM_LEADS_API_KEY",
+    "CRM_LEADS_URL",
     "CONTACT_PRIVACY_URL",
   ] as const;
   const previous = keys.map((key) => process.env[key]);
   Object.assign(process.env, {
-    RESEND_API_KEY: "test-placeholder",
-    CONTACT_FROM: "from@example.com",
-    CONTACT_TO: "to@example.com",
+    CRM_LEADS_API_KEY: "test-placeholder",
+    CRM_LEADS_URL: "https://os.example/api/site/leads",
     CONTACT_PRIVACY_URL: "https://solvex.example/privacidad",
   });
   let captured: Record<string, unknown> | undefined;
@@ -61,7 +61,7 @@ test("la API valida, entrega al proveedor y distingue rechazos sin enviar correo
     "fetch",
     async (_url: unknown, options?: RequestInit) => {
       captured = JSON.parse(String(options?.body));
-      return new Response(JSON.stringify({ id: "test-provider-id" }), {
+      return new Response(JSON.stringify({ ok: true }), {
         status: 200,
       });
     },
@@ -83,9 +83,10 @@ test("la API valida, entrega al proveedor y distingue rechazos sin enviar correo
     const success = await send(valid, "test-success");
     assert.equal(success.status, 200);
     assert.deepEqual(await success.json(), { ok: true });
-    assert.equal(captured?.reply_to, valid.email);
-    assert.ok(String(captured?.text).includes(valid.message));
-    assert.deepEqual(captured?.to, ["to@example.com"]);
+    assert.equal(captured?.email, valid.email);
+    assert.equal(captured?.message, valid.message);
+    assert.equal(captured?.submissionId, valid.submissionId);
+    assert.equal(captured?.privacyUrl, "https://solvex.example/privacidad");
     transport.mock.mockImplementation(
       async () => new Response("provider rejected", { status: 500 }),
     );

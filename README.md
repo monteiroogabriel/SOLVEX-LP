@@ -35,3 +35,9 @@ This repository contains Solvex's portfolio and lead-generation website. The exp
 The site features a custom 3D rendering of the official Solvex symbol, an animated hero, responsive layouts, and an interactive project explorer. Motion respects the visitor's reduced-motion preference. The 3D canvas renders on demand rather than running a permanent animation loop.
 
 ---
+
+## Contact form and Solvex OS
+
+The form sends leads to the dedicated OS endpoint; it does not send email. Configure `CRM_LEADS_URL` with the full HTTPS URL ending in `/api/site/leads`, and `CRM_LEADS_API_KEY` with the same secret as `SOLVEX_SITE_API_KEY` in the OS. Keep both server-side. Configure `CONTACT_PRIVACY_URL` only after the actual privacy policy has been reviewed and approved; the local legal pages remain pending. The form stays disabled until all three values are set.
+
+Before activation, apply the OS site-leads migration in a test environment, deploy the OS endpoint, verify the policy and test submission, retry and failure handling. The OS migration requires the existing Prospecção ativa funnel and Novo stage. Do not use production for fictitious leads.

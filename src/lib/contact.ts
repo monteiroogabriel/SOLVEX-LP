@@ -9,6 +9,7 @@ export const serviceOptions = [
 export type ContactData = {
   name: string;
   company: string;
+  phone: string;
   email: string;
   service: string;
   message: string;
@@ -26,9 +27,8 @@ export function privacyUrl(env: Environment): string | undefined {
 }
 export function contactReady(env: Environment): boolean {
   return Boolean(
-    env.RESEND_API_KEY?.trim() &&
-    env.CONTACT_FROM?.trim() &&
-    env.CONTACT_TO?.trim() &&
+    env.CRM_LEADS_URL?.trim() &&
+    env.CRM_LEADS_API_KEY?.trim() &&
     privacyUrl(env),
   );
 }
@@ -40,7 +40,8 @@ export function validateContact(
   const value = input as Record<string, unknown>;
   const limits: Record<string, [number, number]> = {
     name: [2, 100],
-    company: [0, 160],
+    company: [1, 160],
+    phone: [8, 24],
     email: [3, 254],
     service: [1, 60],
     message: [10, 4000],
@@ -48,9 +49,7 @@ export function validateContact(
   };
   const data: Record<string, string> = {};
   for (const [field, [min, max]] of Object.entries(limits)) {
-    const entry =
-      value[field] ??
-      (field === "company" || field === "website" ? "" : undefined);
+    const entry = value[field] ?? (field === "website" ? "" : undefined);
     if (
       typeof entry !== "string" ||
       entry.trim().length < min ||
@@ -62,6 +61,11 @@ export function validateContact(
       };
     data[field] = entry.trim();
   }
+  if (!/^\+[1-9]\d{7,14}$/.test(data.phone.replace(/[\s().-]/g, "")))
+    return {
+      ok: false,
+      error: "Incluye el código de país en el teléfono, por ejemplo +34.",
+    };
   if (
     !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email) ||
     /[\r\n]/.test(data.email) ||
