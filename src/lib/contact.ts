@@ -10,6 +10,7 @@ export type ContactData = {
   name: string;
   company: string;
   phone: string;
+  instagram: string;
   email: string;
   service: string;
   message: string;
@@ -42,6 +43,7 @@ export function validateContact(
     name: [2, 100],
     company: [1, 160],
     phone: [8, 24],
+    instagram: [0, 31],
     email: [3, 254],
     service: [1, 60],
     message: [10, 4000],
@@ -49,7 +51,9 @@ export function validateContact(
   };
   const data: Record<string, string> = {};
   for (const [field, [min, max]] of Object.entries(limits)) {
-    const entry = value[field] ?? (field === "website" ? "" : undefined);
+    const entry =
+      value[field] ??
+      (field === "website" || field === "instagram" ? "" : undefined);
     if (
       typeof entry !== "string" ||
       entry.trim().length < min ||
@@ -61,6 +65,13 @@ export function validateContact(
       };
     data[field] = entry.trim();
   }
+  const instagramHandle = data.instagram.replace(/^@/, "");
+  if (
+    instagramHandle &&
+    !/^(?=.*[a-z\d_])[a-z\d._]{1,30}$/i.test(instagramHandle)
+  )
+    return { ok: false, error: "Revisa tu usuario de Instagram." };
+  data.instagram = instagramHandle ? `@${instagramHandle}` : "";
   if (!/^\+[1-9]\d{7,14}$/.test(data.phone.replace(/[\s().-]/g, "")))
     return {
       ok: false,

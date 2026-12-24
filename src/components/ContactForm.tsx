@@ -140,6 +140,20 @@ export function ContactForm({
             maxLength={24}
           />
         </label>
+        <label className="full">
+          {t("Instagram (opcional)")}
+          <input
+            name="instagram"
+            type="text"
+            defaultValue="@"
+            autoCapitalize="none"
+            autoComplete="off"
+            maxLength={31}
+            onChange={(event) => {
+              event.currentTarget.value = `@${event.currentTarget.value.replace(/^@+/, "")}`;
+            }}
+          />
+        </label>
         <div className="full">
           <span className="form-field-label">
             {t("¿Qué necesitas?")} <span>*</span>

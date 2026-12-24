@@ -5,6 +5,7 @@ const valid = {
   name: "María García",
   company: "Estudio",
   phone: "+34 600 000 000",
+  instagram: "@estudio.garcia",
   submissionId: "6402e096-844c-4c8f-a32b-dc60b33820ca",
   email: "maria@example.com",
   service: "Página web",
@@ -84,6 +85,7 @@ test("la API valida, entrega al proveedor y distingue rechazos sin enviar correo
     assert.equal(success.status, 200);
     assert.deepEqual(await success.json(), { ok: true });
     assert.equal(captured?.email, valid.email);
+    assert.equal(captured?.instagram, valid.instagram);
     assert.equal(captured?.message, valid.message);
     assert.equal(captured?.submissionId, valid.submissionId);
     assert.equal(captured?.privacyUrl, "https://solvex.example/privacidad");
