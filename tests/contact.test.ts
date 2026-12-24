@@ -17,6 +17,20 @@ test("acepta una consulta real y normaliza espacios sin perder acentos", () => {
   assert.equal(result.ok, true);
   if (result.ok) assert.equal(result.data.name, "María García");
 });
+test("Instagram es opcional, se normaliza con arroba y rechaza usuarios inválidos", () => {
+  for (const instagram of [undefined, "", "@"]) {
+    const result = validateContact({ ...valid, instagram });
+    assert.equal(result.ok, true);
+    if (result.ok) assert.equal(result.data.instagram, "");
+  }
+  for (const instagram of ["solvex.test", "@solvex.test"]) {
+    const result = validateContact({ ...valid, instagram });
+    assert.equal(result.ok, true);
+    if (result.ok) assert.equal(result.data.instagram, "@solvex.test");
+  }
+  for (const instagram of ["@a/b", "@@solvex", "@" + "a".repeat(31), {}])
+    assert.equal(validateContact({ ...valid, instagram }).ok, false);
+});
 test("rechaza correo inválido, consentimiento ausente y mensajes excesivos", () => {
   for (const change of [
     { email: "incorrecto" },
