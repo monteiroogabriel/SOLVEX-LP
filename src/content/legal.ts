@@ -17,7 +17,7 @@ export const legalDocuments: Record<
         {
           title: "Titular y contacto",
           paragraphs: [
-            "Solvex es la marca presentada en este sitio. El nombre o razón social del titular, NIF, domicilio y, cuando corresponda, datos de inscripción registral están pendientes de confirmación.",
+            "Solvex es una marca utilizada por personas físicas; no existe actualmente una sociedad constituida. El nombre completo, NIF o NIE y domicilio de la persona responsable del sitio están pendientes de confirmación.",
             "Contacto: support.solvexlabs@gmail.com.",
           ],
         },
@@ -49,7 +49,7 @@ export const legalDocuments: Record<
     },
     privacidad: {
       notice:
-        "Borrador pendiente de revisión: deben confirmarse el responsable, los proveedores, las transferencias y los plazos de conservación antes de su publicación definitiva.",
+        "Borrador pendiente de revisión: deben confirmarse el responsable, los proveedores y las transferencias antes de su publicación definitiva.",
       sections: [
         {
           title: "Responsable y contacto",
@@ -61,7 +61,7 @@ export const legalDocuments: Record<
           title: "Datos y finalidad",
           paragraphs: [
             "Si contactas por correo o WhatsApp, se tratarán los datos y el contenido que facilites para atender tu consulta y, en su caso, gestionar actuaciones previas a una posible relación contractual. Los servicios externos que elijas tienen sus propias políticas de privacidad.",
-            "El formulario del sitio solicita nombre, correo, servicio y mensaje, y permite indicar una empresa. Su disponibilidad depende de la configuración y aprobación de la política de privacidad. Facilitar los datos necesarios permite responder a la consulta; sin ellos puede no ser posible atenderla.",
+            "El formulario del sitio solicita nombre, empresa, correo, teléfono, servicio y mensaje. Su disponibilidad depende de la configuración y aprobación de la política de privacidad. Facilitar los datos necesarios permite responder a la consulta; sin ellos puede no ser posible atenderla.",
           ],
         },
         {
@@ -73,8 +73,8 @@ export const legalDocuments: Record<
         {
           title: "Destinatarios, transferencias y conservación",
           paragraphs: [
-            "Los proveedores de alojamiento, correo y soporte técnico pueden tratar datos para prestar sus servicios. El formulario está preparado para utilizar Resend si se activa. Deben confirmarse los proveedores efectivamente utilizados, los países de tratamiento y, cuando proceda, las garantías de transferencias internacionales.",
-            "Las consultas se conservarán durante el tiempo necesario para atenderlas y, posteriormente, durante los plazos aplicables a posibles responsabilidades y obligaciones legales. El plazo concreto y los criterios de eliminación están pendientes de confirmación.",
+            "El sitio está alojado actualmente en Vercel. Los proveedores de alojamiento, correo y soporte técnico pueden tratar datos para prestar sus servicios. El formulario está preparado para utilizar Resend si se activa. Deben confirmarse los proveedores efectivamente utilizados, los países de tratamiento y, cuando proceda, las garantías de transferencias internacionales.",
+            "Las consultas se conservarán durante un máximo de 12 meses después de la respuesta y después se eliminarán, salvo que sea necesario conservar determinados datos durante más tiempo para cumplir una obligación legal o atender posibles responsabilidades.",
           ],
         },
         {
@@ -125,7 +125,7 @@ export const legalDocuments: Record<
         {
           title: "Titular e contato",
           paragraphs: [
-            "Solvex é a marca apresentada neste site. O nome ou razão social do titular, NIF, endereço e, quando aplicável, dados de registro ainda precisam ser confirmados.",
+            "Solvex é uma marca utilizada por pessoas físicas; atualmente não há uma empresa constituída. O nome completo, NIF ou NIE e endereço da pessoa responsável pelo site ainda precisam ser confirmados.",
             "Contato: support.solvexlabs@gmail.com.",
           ],
         },
@@ -157,7 +157,7 @@ export const legalDocuments: Record<
     },
     privacidad: {
       notice:
-        "Rascunho pendente de revisão: é necessário confirmar o responsável, os fornecedores, as transferências e os prazos de conservação antes da publicação definitiva.",
+        "Rascunho pendente de revisão: é necessário confirmar o responsável, os fornecedores e as transferências antes da publicação definitiva.",
       sections: [
         {
           title: "Responsável e contato",
@@ -169,7 +169,7 @@ export const legalDocuments: Record<
           title: "Dados e finalidade",
           paragraphs: [
             "Se você entrar em contato por e-mail ou WhatsApp, os dados e o conteúdo enviados serão tratados para responder à sua solicitação e, quando necessário, realizar etapas anteriores a uma possível relação contratual. Os serviços externos escolhidos têm políticas de privacidade próprias.",
-            "O formulário solicita nome, e-mail, serviço e mensagem, e permite informar uma empresa. Sua disponibilidade depende da configuração e aprovação da política de privacidade. Os dados necessários permitem responder à solicitação; sem eles, talvez não seja possível atendê-la.",
+            "O formulário solicita nome, empresa, e-mail, telefone, serviço e mensagem. Sua disponibilidade depende da configuração e aprovação da política de privacidade. Os dados necessários permitem responder à solicitação; sem eles, talvez não seja possível atendê-la.",
           ],
         },
         {
@@ -181,8 +181,8 @@ export const legalDocuments: Record<
         {
           title: "Destinatários, transferências e conservação",
           paragraphs: [
-            "Fornecedores de hospedagem, e-mail e suporte técnico podem tratar dados para prestar seus serviços. O formulário está preparado para usar o Resend, caso seja ativado. É necessário confirmar os fornecedores efetivamente utilizados, os países de tratamento e, quando aplicável, as garantias para transferências internacionais.",
-            "As solicitações serão guardadas pelo tempo necessário para respondê-las e, depois, pelos prazos aplicáveis a possíveis responsabilidades e obrigações legais. O prazo concreto e os critérios de exclusão ainda precisam ser confirmados.",
+            "O site está hospedado atualmente na Vercel. Fornecedores de hospedagem, e-mail e suporte técnico podem tratar dados para prestar seus serviços. O formulário está preparado para usar o Resend, caso seja ativado. É necessário confirmar os fornecedores efetivamente utilizados, os países de tratamento e, quando aplicável, as garantias para transferências internacionais.",
+            "As solicitações serão guardadas por até 12 meses após a resposta e depois serão excluídas, salvo quando for necessário conservar determinados dados por mais tempo para cumprir obrigações legais ou atender a possíveis responsabilidades.",
           ],
         },
         {
@@ -233,7 +233,7 @@ export const legalDocuments: Record<
         {
           title: "Owner and contact",
           paragraphs: [
-            "Solvex is the brand presented on this website. The owner's name or legal name, tax identification number, address and, where applicable, registration details are awaiting confirmation.",
+            "Solvex is a brand used by individuals; there is currently no incorporated company. The full name, tax identification number and address of the person responsible for the website are awaiting confirmation.",
             "Contact: support.solvexlabs@gmail.com.",
           ],
         },
@@ -265,7 +265,7 @@ export const legalDocuments: Record<
     },
     privacidad: {
       notice:
-        "Draft pending review: the controller, providers, transfers and retention periods must be confirmed before final publication.",
+        "Draft pending review: the controller, providers and transfers must be confirmed before final publication.",
       sections: [
         {
           title: "Controller and contact",
@@ -277,7 +277,7 @@ export const legalDocuments: Record<
           title: "Data and purposes",
           paragraphs: [
             "If you contact us by email or WhatsApp, the information and content you provide will be processed to respond to your enquiry and, where relevant, take steps before a possible contract. External services you choose have their own privacy policies.",
-            "The website form asks for your name, email, service and message and optionally your company. Its availability depends on configuration and approval of the privacy policy. The necessary information allows us to respond; without it we may be unable to handle your enquiry.",
+            "The website form asks for your name, company, email, phone number, service and message. Its availability depends on configuration and approval of the privacy policy. The necessary information allows us to respond; without it we may be unable to handle your enquiry.",
           ],
         },
         {
@@ -289,8 +289,8 @@ export const legalDocuments: Record<
         {
           title: "Recipients, transfers and retention",
           paragraphs: [
-            "Hosting, email and technical support providers may process data to provide their services. The form is configured to use Resend if enabled. The providers actually used, processing locations and, where relevant, safeguards for international transfers must be confirmed.",
-            "Enquiries will be kept for as long as needed to respond and afterwards for periods applicable to potential liabilities and legal obligations. The specific period and deletion criteria are awaiting confirmation.",
+            "The website is currently hosted by Vercel. Hosting, email and technical support providers may process data to provide their services. The form is configured to use Resend if enabled. The providers actually used, processing locations and, where relevant, safeguards for international transfers must be confirmed.",
+            "Enquiries will be kept for up to 12 months after a response and then deleted, unless particular data must be retained for longer to comply with a legal obligation or address potential liabilities.",
           ],
         },
         {

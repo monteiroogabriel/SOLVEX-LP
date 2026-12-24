@@ -1,3 +1,4 @@
+import { legalDocuments } from "@/content/legal";
 import { translator } from "@/content/translator";
 import { pageLocale } from "@/lib/page-locale";
 import type { Metadata } from "next";
@@ -31,6 +32,7 @@ export default async function InformationPage({ params }: Props) {
   const { slug } = await params;
   const title = titles[slug];
   if (!title) notFound();
+  const document = legalDocuments[locale][slug as keyof typeof legalDocuments.es];
   return (
     <>
       <Header />
@@ -44,17 +46,17 @@ export default async function InformationPage({ params }: Props) {
           {t(title)}
           <span className="accent">.</span>
         </h1>
-        <p className="legal-status">{t("Pendiente de publicación")}</p>
-        <p className="lead">
-          {t(
-            "Esta información estará disponible cuando se hayan confirmado los datos de la empresa y revisado los textos correspondientes.",
-          )}
-        </p>
-        <p className="muted">
-          {t(
-            "El formulario de contacto permanecerá desactivado hasta que la política de privacidad esté disponible. No se aceptan consultas a través de ese formulario mientras tanto.",
-          )}
-        </p>
+        <p className="legal-status">{document.notice}</p>
+        <div className="legal-content">
+          {document.sections.map((section) => (
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+          ))}
+        </div>
       </main>
       <Footer locale={locale} />
     </>
