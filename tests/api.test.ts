@@ -7,7 +7,6 @@ const valid = {
   phone: "+34 600 000 000",
   instagram: "@estudio.garcia",
   submissionId: "6402e096-844c-4c8f-a32b-dc60b33820ca",
-  email: "maria@example.com",
   service: "Página web",
   message: "Queremos renovar la web de nuestro estudio.",
   privacy: true,
@@ -71,7 +70,7 @@ test("la API valida, entrega al proveedor y distingue rechazos sin enviar correo
     POST(request(body, { "x-forwarded-for": ip }));
   try {
     assert.equal(
-      (await send({ ...valid, email: "invalid" }, "test-invalid")).status,
+      (await send({ ...valid, phone: "invalid" }, "test-invalid")).status,
       400,
     );
     assert.equal(transport.mock.callCount(), 0);
@@ -84,7 +83,7 @@ test("la API valida, entrega al proveedor y distingue rechazos sin enviar correo
     const success = await send(valid, "test-success");
     assert.equal(success.status, 200);
     assert.deepEqual(await success.json(), { ok: true });
-    assert.equal(captured?.email, valid.email);
+    assert.equal(captured?.email, undefined);
     assert.equal(captured?.instagram, valid.instagram);
     assert.equal(captured?.message, valid.message);
     assert.equal(captured?.submissionId, valid.submissionId);

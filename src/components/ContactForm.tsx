@@ -119,17 +119,6 @@ export function ContactForm({
           />
         </label>
         <label className="full">
-          {t("Correo electrónico")} <span>*</span>
-          <input
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder={t("tu@email.com")}
-            required
-            maxLength={254}
-          />
-        </label>
-        <label className="full">
           {t("Teléfono con código de país")} <span>*</span>
           <input
             name="phone"
