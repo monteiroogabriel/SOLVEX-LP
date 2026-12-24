@@ -24,6 +24,7 @@ export function ContactForm({
   const [service, setService] = useState("");
   const firstField = useRef<HTMLInputElement>(null);
   const notice = useRef<HTMLParagraphElement>(null);
+  const attempt = useRef<{ payload: string; id: string } | null>(null);
   useEffect(() => {
     const pick = () => {
       const value = new URLSearchParams(location.search).get("servicio");
@@ -54,13 +55,20 @@ export function ContactForm({
       setError(t(result.error));
       return;
     }
+    const payload = JSON.stringify(result.data);
+    if (!attempt.current || attempt.current.payload !== payload) {
+      attempt.current = { payload, id: crypto.randomUUID() };
+    }
     setStatus("loading");
     setError("");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(result.data),
+        body: JSON.stringify({
+          ...result.data,
+          submissionId: attempt.current.id,
+        }),
         signal: AbortSignal.timeout(15000),
       });
       const body = await response.json();
@@ -69,6 +77,7 @@ export function ContactForm({
         setError(typeof body.error === "string" ? t(body.error) : sendError);
         return;
       }
+      attempt.current = null;
       setStatus("success");
       form.reset();
       setService("");
@@ -100,9 +109,10 @@ export function ContactForm({
           />
         </label>
         <label>
-          {t("Empresa")}
+          {t("Empresa")} <span>*</span>
           <input
             name="company"
+            required
             autoComplete="organization"
             placeholder={t("Nombre de tu empresa")}
             maxLength={160}
@@ -117,6 +127,17 @@ export function ContactForm({
             placeholder={t("tu@email.com")}
             required
             maxLength={254}
+          />
+        </label>
+        <label className="full">
+          {t("Teléfono con código de país")} <span>*</span>
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+34 600 000 000"
+            required
+            maxLength={24}
           />
         </label>
         <div className="full">

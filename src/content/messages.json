@@ -724,6 +724,16 @@
     "Nome da sua empresa",
     "Your company name"
   ],
+  "Incluye el código de país en el teléfono, por ejemplo +34.": [
+    "Incluye el código de país en el teléfono, por ejemplo +34.",
+    "Inclua o código do país no telefone, por exemplo +55.",
+    "Include the country code in the phone number, for example +1."
+  ],
+  "Teléfono con código de país": [
+    "Teléfono con código de país",
+    "Telefone com código do país",
+    "Phone number with country code"
+  ],
   "Correo electrónico": [
     "Correo electrónico",
     "E-mail",

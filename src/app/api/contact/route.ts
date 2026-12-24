@@ -1,4 +1,4 @@
-import { contactReady, validateContact } from "@/lib/contact";
+import { contactReady, privacyUrl, validateContact } from "@/lib/contact";
 export const runtime = "nodejs";
 const attempts = new Map<string, { count: number; until: number }>();
 const reply = (status: number, error: string) =>
@@ -68,23 +68,40 @@ export async function POST(request: Request) {
       400,
       "No hemos podido enviar tu mensaje. Por favor, inténtalo de nuevo.",
     );
+  const submissionId = (input as Record<string, unknown>).submissionId;
+  if (
+    typeof submissionId !== "string" ||
+    !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(submissionId)
+  )
+    return reply(400, "No hemos podido validar tu consulta.");
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const endpoint = new URL(process.env.CRM_LEADS_URL!);
+    if (
+      endpoint.protocol !== "https:" &&
+      !(
+        endpoint.protocol === "http:" &&
+        ["localhost", "127.0.0.1"].includes(endpoint.hostname)
+      )
+    )
+      throw new Error("Invalid CRM URL");
+    const response = await fetch(endpoint, {
       method: "POST",
+      redirect: "error",
       headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${process.env.CRM_LEADS_API_KEY}`,
         "Content-Type": "application/json",
       },
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM,
-        to: [process.env.CONTACT_TO],
-        reply_to: data.email,
-        subject: `Nueva consulta Solvex — ${data.service}`,
-        text: `Nombre: ${data.name}\nEmpresa: ${data.company || "No indicada"}\nCorreo: ${data.email}\nServicio: ${data.service}\n\n${data.message}\n\nConsentimiento de privacidad: aceptado.`,
+        ...data,
+        submissionId,
+        privacyUrl: privacyUrl(process.env),
       }),
     });
-    if (!response.ok)
+    const confirmation = response.ok
+      ? await response.json().catch(() => null)
+      : null;
+    if (!response.ok || confirmation?.ok !== true)
       return reply(
         502,
         "No hemos podido enviar tu mensaje. Por favor, inténtalo de nuevo.",
