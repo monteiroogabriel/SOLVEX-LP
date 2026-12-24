@@ -46,7 +46,6 @@ export default async function InformationPage({ params }: Props) {
           {t(title)}
           <span className="accent">.</span>
         </h1>
-        <p className="legal-status">{document.notice}</p>
         <div className="legal-content">
           {document.sections.map((section) => (
             <section key={section.title}>
