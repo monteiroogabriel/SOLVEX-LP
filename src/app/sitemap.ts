@@ -5,13 +5,12 @@ import {
   locales,
   projectsLanguageAlternates,
 } from "@/lib/locale";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.SITE_URL?.replace(/\/$/, "");
-  if (!base) return [];
   return [languageAlternates, projectsLanguageAlternates].flatMap((paths) => {
     const languages = Object.fromEntries(
-      Object.entries(paths).map(([language, path]) => [language, base + path]),
+      Object.entries(paths).map(([language, path]) => [language, siteUrl + path]),
     );
     return locales.map((locale) => ({
       url: languages[languageTags[locale]],
