@@ -2,6 +2,7 @@ import { translator } from "@/content/translator";
 import { pageLocale, type LocalePageProps } from "@/lib/page-locale";
 import { languageAlternates } from "@/lib/locale";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -21,8 +22,8 @@ import { ProjectExplorer } from "@/components/ProjectExplorer";
 import projectStyles from "@/components/ProjectExplorer.module.css";
 import { ContactForm } from "@/components/ContactForm";
 import { copy, processSteps } from "@/content/es";
-import { projectsFor } from "@/content/projects";
-import { contactReady, privacyUrl } from "@/lib/contact";
+import { featuredProjectsFor } from "@/content/projects";
+import { contactReady, privacyUrl, projectWhatsAppHref } from "@/lib/contact";
 export async function generateMetadata({ params }: LocalePageProps) {
   const locale = await pageLocale(params);
   return {
@@ -59,9 +60,9 @@ export default async function Home({ params }: LocalePageProps) {
     title: t(step.title),
     description: t(step.description),
   }));
-  const whatsappHref = `https://wa.me/34910035263?text=${encodeURIComponent(
+  const whatsappHref = projectWhatsAppHref(
     t("Hola, he visto la web de Solvex y quiero hablar sobre un proyecto."),
-  )}`;
+  );
   return (
     <>
       <Header home />
@@ -137,7 +138,6 @@ export default async function Home({ params }: LocalePageProps) {
               label={t(copy.work.label)}
               extra={t("NUESTROS PROYECTOS")}
             />
-            <span className="small-note">{t("IDEAS → REALIDAD")}</span>
           </div>
           <div className="section-heading">
             <h2 id="work-title">
@@ -149,7 +149,13 @@ export default async function Home({ params }: LocalePageProps) {
               )}
             </p>
           </div>
-          <ProjectExplorer projects={projectsFor(locale)} />
+          <ProjectExplorer projects={featuredProjectsFor(locale)} />
+          <div className={projectStyles.homeAction}>
+            <Link className="button" href={`/${locale}/proyectos`}>
+              {t("Ver todos los proyectos")}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </section>
         <section
           className="services-section"

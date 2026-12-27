@@ -4,23 +4,20 @@ test("la página presenta la marca, el proyecto real y los servicios sin overflo
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/es", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Technology.",
+    "Tecnología.",
   );
   await expect(
-    page.getByRole("button", { name: "Explorar HUB da Fé", exact: true }),
+    page.getByRole("button", { name: "Ampliar proyecto: HUB da Fé", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByText("Proyecto para cliente", { exact: true }),
   ).toBeVisible();
-  await page.locator("summary").filter({ hasText: "Custom Systems" }).click();
+  const services = page.locator("#servicios");
   await expect(
-    page.getByText("Portales de clientes", { exact: true }),
+    services.getByText("Portales de clientes", { exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByText("Landing pages", { exact: true }),
-  ).not.toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -28,22 +25,20 @@ test("la página presenta la marca, el proyecto real y los servicios sin overflo
   ).toBe(true);
   expect(errors).toEqual([]);
 });
-test("el case tiene enlace real y volver al inicio funciona desde el footer", async ({
+test("el diálogo conserva el enlace real y el footer lleva al inicio", async ({
   page,
 }) => {
   await page.goto("/proyectos/hub-da-fe", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "HUB da Fé",
-  );
+  const project = page.getByRole("dialog", { name: "HUB da Fé — En detalle" });
+  await expect(project).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Visitar proyecto/ }),
+    project.getByRole("link", { name: "Visitar web" }),
   ).toHaveAttribute("href", "https://hubdafe.vercel.app/");
-  await page
-    .getByRole("link", { name: "Volver al inicio", exact: true })
-    .click();
-  await expect(page).toHaveURL(/\/#inicio$/);
+  await project.getByRole("button", { name: "Cerrar proyecto" }).click();
+  await page.getByRole("contentinfo").getByRole("link", { name: "Inicio", exact: true }).click();
+  await expect(page).toHaveURL(/\/es#inicio$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Technology.",
+    "Tecnología.",
   );
 });
 test("sin configuración el formulario no envía y Escape conserva el foco", async ({

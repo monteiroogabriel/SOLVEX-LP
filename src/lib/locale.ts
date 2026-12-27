@@ -35,3 +35,10 @@ export const languageAlternates = {
   en: "/en",
   "x-default": "/es",
 };
+
+export const projectsLanguageAlternates = Object.fromEntries(
+  Object.entries(languageAlternates).map(([language, path]) => [
+    language,
+    `${path}/proyectos`,
+  ]),
+);

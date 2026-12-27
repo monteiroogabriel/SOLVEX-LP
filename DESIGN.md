@@ -192,7 +192,7 @@ A superfície é predominantemente plana: planos escuros, verde integral, contor
 
 ### Shadow Vocabulary
 
-- **Janela de projeto:** perspectiva seletiva e sombra de contato em `ProjectExplorer.module.css`; a prévia compacta permanece plana e a galeria cria profundidade.
+- **Janela de projeto:** as prévias em vídeo ficam em superfícies planas com contorno fino e cantos arredondados. O dialog dá destaque às telas do projeto.
 - **Menu móvel:** `box-shadow: 0 20px 35px #0005`, somente a navegação aberta sobre o conteúdo.
 
 **The Selective Depth Rule.** Reservar a profundidade expressiva para a marca e a apresentação de trabalhos; manter as demais superfícies legíveis por tom e divisórias.
@@ -239,11 +239,13 @@ O formulário tem `idle`, `loading`, `success` e `error`; loading mostra “Envi
 
 ### Projects
 
-**O trabalho real é a prova.** A home usa um índice compacto: linhas selecionáveis e crédito confirmado, em toda a largura disponível. A linha abre descrição, áreas e links. O acesso “Ver todos los proyectos” é um botão verde compacto com seta.
+Na home, quatro projetos selecionados aparecem em cartões com prévia, categoria, crédito, descrição e resultado. O botão verde “Ver todos los proyectos” leva ao portfólio no idioma atual. A navegação principal de projetos leva à seção da home.
 
-`ProjectExplorer` compartilha os modos compact e gallery. Em `/proyectos`, o visitante alterna Galería/Índice, seleciona um projeto, percorre suas telas por abas, setas ou teclado e amplia para um dialog nativo. O painel cresce a partir da posição da prévia (450ms), tem foco contido, Escape e botão de fechar; restaura o foco de origem e o scroll do documento ao fechar. A troca de tela usa máscara lateral em 520ms; a perspectiva da janela comunica profundidade, sem outro canvas/WebGL. O detalhe ampliado só é montado ao abrir.
+O artboard “LP - Projects” no Paper define o portfólio em `/{es,pt,en}/proyectos`. No desktop, HUB da Fé abre a lista em destaque, seguido por SendFlush e Margem em duas colunas. Com quatro projetos publicados, BarberPRO fecha a lista em uma faixa ampla. Com mais publicações, os cartões depois do destaque seguem em pares. No celular, todas as prévias precedem o título e os cartões empilham. O bloco verde direciona ao formulário da home e ao WhatsApp.
 
-No celular, índice e prévia empilham, controles mantêm áreas acionáveis e o painel ampliado ocupa a tela. Movimento reduzido remove deslocamento, perspectiva animada e máscaras, preservando seleção por cor, conteúdo e navegação. Os dados ficam em `src/content/projects.ts`: ordem, publicação, crédito, summary, challenge, solution, features e screens. Só publicados aparecem. As três capturas do HUB são vistas do mesmo projeto para cliente; reservas não viram projetos fictícios. A página de case usa os mesmos dados e `ProjectStage`.
+O cartão inteiro do portfólio abre o mesmo dialog nativo usado pela home. O visitante pode percorrer as telas por abas, setas e teclado. Escape e o botão de fechar devolvem o foco ao cartão. No portfólio, `?proyecto=slug` permite compartilhar o projeto aberto. URLs antigas de projetos publicados redirecionam temporariamente para esse endereço. Com movimento reduzido, os vídeos de prévia mantêm a imagem de capa e as telas continuam acessíveis.
+
+Os projetos e a seleção da home ficam em `src/content/projects.ts`. O portfólio mantém os quatro selecionados no início da lista e inclui todos os demais projetos publicados.
 
 ### Signature and motion control
 

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/content/es";
-export function Header({ home = false }: { home?: boolean }) {
+export function Header({ home = false, portfolio = false }: { home?: boolean; portfolio?: boolean }) {
   const locale = useLocale();
   const t = translator(locale);
   const [open, setOpen] = useState(false);
@@ -98,6 +98,7 @@ export function Header({ home = false }: { home?: boolean }) {
             <ArrowUpRight size={24} />
           </a>
         ))}
+        {portfolio && <LanguageSelectorDropdown locale={locale} label={t("Idioma")} />}
       </nav>
     </header>
   );

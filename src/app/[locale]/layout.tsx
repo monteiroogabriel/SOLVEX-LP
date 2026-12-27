@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { translator } from "@/content/translator";
 import { languageTags, locales } from "@/lib/locale";
 import { pageLocale, type LocalePageProps } from "@/lib/page-locale";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const display = localFont({
@@ -44,7 +45,7 @@ export async function generateMetadata({
   const locale = await pageLocale(params);
   const [title, description] = seo[locale];
   return {
-    metadataBase: new URL(process.env.SITE_URL || "http://localhost:3010"),
+    metadataBase: new URL(siteUrl),
     title: { default: `Solvex — ${title}`, template: "%s — Solvex" },
     description,
     openGraph: {
