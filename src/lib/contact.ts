@@ -6,6 +6,10 @@ export const serviceOptions = [
   "Otro proyecto",
   "Todavía no lo tengo claro",
 ] as const;
+
+export function projectWhatsAppHref(message: string) {
+  return `https://wa.me/34910035263?text=${encodeURIComponent(message)}`;
+}
 export type ContactData = {
   name: string;
   company: string;

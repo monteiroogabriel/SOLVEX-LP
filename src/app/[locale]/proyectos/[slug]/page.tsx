@@ -1,4 +1,4 @@
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { publishedProjects } from "@/content/projects";
 import { pageLocale } from "@/lib/page-locale";
 
@@ -8,5 +8,5 @@ export default async function ProjectPage({ params }: Props) {
   const locale = await pageLocale(params);
   const { slug } = await params;
   if (!publishedProjects.some((project) => project.slug === slug)) notFound();
-  permanentRedirect(`/${locale}#proyectos`);
+  redirect(`/${locale}/proyectos?proyecto=${encodeURIComponent(slug)}`);
 }

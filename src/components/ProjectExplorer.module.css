@@ -17,6 +17,14 @@
 .homeWork :global(.section-heading p) {
   max-width: 410px;
 }
+.homeAction {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+.homeAction a {
+  min-width: 260px;
+}
 .explorer button {
   font: inherit;
   cursor: pointer;
@@ -108,9 +116,155 @@
   background: var(--lime);
   color: var(--black);
 }
+.portfolioGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 72px 24px;
+}
+.portfolioCard {
+  display: grid;
+  position: relative;
+  grid-template:
+    "cover cover"
+    "title action"
+    "summary summary"
+    "credits credits" / minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: start;
+  gap: 8px 16px;
+}
+.portfolioCard h2 {
+  grid-area: title;
+  font-size: clamp(24px, 2.25vw, 32px);
+  text-wrap: initial;
+}
+.portfolioCard .projectCover {
+  grid-area: cover;
+  max-height: none;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+.cardSummary {
+  grid-area: summary;
+  color: #c7c9c0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.cardCredits {
+  grid-area: credits;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cardCredits span:last-child {
+  color: var(--lime);
+}
+.portfolioCard .projectExpand {
+  grid-area: action;
+  justify-self: start;
+  margin: 0;
+  font-size: 13px;
+}
+.portfolioCard .projectExpand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.portfolioCard .projectExpand:focus-visible {
+  outline: none;
+}
+.portfolioCard .projectExpand:focus-visible::after {
+  outline: 2px solid var(--lime);
+  outline-offset: 6px;
+}
+.portfolioCard:not([data-placement]) .projectExpand {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lime);
+}
+.portfolioCard:not([data-placement]) .projectExpand span {
+  display: none;
+}
+@media (min-width: 761px) {
+  .portfolioCard[data-placement] {
+    grid-column: 1 / -1;
+    grid-template:
+      "cover title" auto
+      "cover summary" auto
+      "cover credits" auto
+      "cover ." 1fr
+      "cover action" auto / minmax(0, 2.18fr) minmax(0, 1fr);
+    gap: 16px 48px;
+  }
+  .portfolioCard[data-placement="wide"] {
+    grid-template:
+      "title cover" auto
+      "summary cover" auto
+      "credits cover" auto
+      ". cover" 1fr
+      "action cover" auto / minmax(0, 1fr) minmax(0, 1.47fr);
+  }
+  .portfolioCard[data-placement] .projectCover {
+    margin: 0;
+    border-radius: 16px;
+  }
+  .portfolioCard[data-placement] h2 {
+    font-size: clamp(32px, 3.45vw, 50px);
+  }
+  .portfolioCard[data-placement="wide"] h2 {
+    font-size: clamp(32px, 2.8vw, 40px);
+  }
+  .portfolioCard[data-placement] .cardSummary {
+    font-size: 18px;
+  }
+  .portfolioCard[data-placement] .cardCredits {
+    flex-direction: column;
+  }
+  .portfolioCard[data-placement] .projectExpand {
+    padding-inline: 18px;
+  }
+  .portfolioCard[data-placement]:hover .projectExpand {
+    background: var(--lime);
+    color: var(--black);
+  }
+}
 @media (max-width: 760px) {
-  .projectGrid {
+  .projectGrid,
+  .portfolioGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .portfolioGrid {
+    gap: 62px;
+  }
+  .portfolioCard .projectCover {
+    border-radius: 10px;
+  }
+  .portfolioCard[data-placement="lead"] .projectCover {
+    aspect-ratio: 1.43;
+  }
+  .portfolioCard[data-placement="lead"] h2 {
+    font-size: 36px;
+  }
+  .portfolioCard .cardCredits {
+    flex-direction: column;
+  }
+  .portfolioCard .projectExpand {
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--lime);
+  }
+  .portfolioCard .projectExpand span {
+    display: none;
+  }
+  .homeAction a {
+    width: 100%;
   }
 }
 .tags {

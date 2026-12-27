@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/locale";
 import Image from "next/image";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { navigation } from "@/content/es";
-export function Footer({ locale }: { locale: Locale }) {
+export function Footer({ locale, portfolio = false }: { locale: Locale; portfolio?: boolean }) {
   const t = translator(locale);
   return (
     <footer className="site-footer">
@@ -29,12 +29,12 @@ export function Footer({ locale }: { locale: Locale }) {
             {navigation.map((item) => (
               <a href={`/${locale}${item.href}`} key={item.href}>
                 {t(item.label)}
-                <ArrowUpRight size={13} />
+                {!portfolio && <ArrowUpRight size={13} />}
               </a>
             ))}
           </div>
           <div className="footer-location">
-            <span className="location-dot" />
+            {!portfolio && <span className="location-dot" />}
             {t("Based in Madrid, Spain.")}
             <p>{t("Built with purpose.")}</p>
           </div>
@@ -51,13 +51,15 @@ export function Footer({ locale }: { locale: Locale }) {
             <a href={`/${locale}/informacion/privacidad`}>{t("Privacidad")}</a>
             <a href={`/${locale}/informacion/cookies`}>{t("Cookies")}</a>
           </nav>
-          <a
-            href={`/${locale}#inicio`}
-            className="back-top"
-            aria-label={t("Volver al inicio")}
-          >
-            <ArrowUp size={18} />
-          </a>
+          {!portfolio && (
+            <a
+              href={`/${locale}#inicio`}
+              className="back-top"
+              aria-label={t("Volver al inicio")}
+            >
+              <ArrowUp size={18} />
+            </a>
+          )}
         </div>
       </div>
     </footer>

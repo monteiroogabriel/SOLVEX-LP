@@ -211,9 +211,16 @@ export const publishedProjects = projects.filter(
   (project) => project.published,
 );
 
-export function projectsFor(locale: Locale): Project[] {
+export const homeProjects: readonly string[] = [
+  "hub-da-fe",
+  "sendflush",
+  "margem",
+  "barberpro",
+];
+
+export function projectsFor(locale: Locale, selection = publishedProjects): Project[] {
   const t = translator(locale);
-  return publishedProjects.map((project) => ({
+  return selection.map((project) => ({
     ...project,
     category: t(project.category),
     description: t(project.description),
@@ -231,4 +238,11 @@ export function projectsFor(locale: Locale): Project[] {
       caption: t(screen.caption),
     })),
   }));
+}
+
+export function featuredProjectsFor(locale: Locale) {
+  const featured = homeProjects.flatMap((slug) =>
+    publishedProjects.filter((project) => project.slug === slug),
+  );
+  return projectsFor(locale, featured);
 }

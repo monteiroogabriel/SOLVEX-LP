@@ -9,15 +9,28 @@ import { ProjectPreviewVideo } from "./ProjectPreviewVideo";
 import { ProjectStage } from "./ProjectStage";
 import styles from "./ProjectExplorer.module.css";
 
-const maxVisibleProjects = 6;
+type Props = {
+  projects: Project[];
+  layout?: "home" | "portfolio";
+  initialProject?: string;
+};
 
-export function ProjectExplorer({ projects }: { projects: Project[] }) {
+function updateProjectLink(slug?: string) {
+  const url = new URL(window.location.href);
+  if (slug) url.searchParams.set("proyecto", slug);
+  else url.searchParams.delete("proyecto");
+  window.history.replaceState(null, "", url);
+}
+
+export function ProjectExplorer({ projects, layout = "home", initialProject }: Props) {
   const locale = useLocale();
   const t = translator(locale);
-  const [active, setActive] = useState<Project | null>(null);
+  const [active, setActive] = useState<Project | null>(
+    () => projects.find((project) => project.slug === initialProject) ?? null,
+  );
   const [screen, setScreen] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
-  const origin = useRef<HTMLButtonElement | null>(null);
+  const portfolio = layout === "portfolio";
 
   useEffect(() => {
     if (!active || !dialog.current) return;
@@ -36,8 +49,8 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
         {t("Pronto compartiremos nuevos proyectos.")}
       </p>
     );
-  const open = (project: Project, trigger: HTMLButtonElement) => {
-    origin.current = trigger;
+  const open = (project: Project) => {
+    if (portfolio) updateProjectLink(project.slug);
     setScreen(0);
     setActive(project);
   };
@@ -45,23 +58,32 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
     dialog.current?.close();
   };
   const closed = () => {
+    if (!active || dialog.current?.open) return;
+    if (portfolio) updateProjectLink();
     setActive(null);
-    origin.current?.focus({ preventScroll: true });
+    document.getElementById(`expand-${active.slug}`)?.focus({
+      preventScroll: !initialProject || active.slug !== initialProject,
+    });
   };
   return (
     <div className={styles.explorer}>
-      <div className={styles.projectGrid}>
-        {projects.slice(0, maxVisibleProjects).map((project) => {
+      <div className={portfolio ? styles.portfolioGrid : styles.projectGrid}>
+        {projects.map((project, index) => {
           const preview = project.screens?.[0];
           const image = project.cover ?? preview?.src;
+          const feature = portfolio && index === 0;
+          const closing = portfolio && index === 3 && projects.length === 4;
+          const titleId = `case-${project.slug}`;
           return (
             <article
-              className={styles.projectCard}
+              className={portfolio ? styles.portfolioCard : styles.projectCard}
+              data-placement={feature ? "lead" : closing ? "wide" : undefined}
               key={project.slug}
-              aria-labelledby={`case-${project.slug}`}
+              aria-labelledby={titleId}
             >
-              <h3 id={`case-${project.slug}`}>{project.name}</h3>
-              <p className={styles.projectClassification}>
+              {portfolio ? <h2 id={titleId}>{project.name}</h2> : <h3 id={titleId}>{project.name}</h3>}
+              {portfolio && <p className={styles.cardSummary}>{project.summary || project.description}</p>}
+              <p className={portfolio ? styles.cardCredits : styles.projectClassification}>
                 <span>{project.category}</span>
                 <span>{project.credit}</span>
               </p>
@@ -81,23 +103,26 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                           ?.alt ?? project.name
                       }
                       fill
-                      sizes="(max-width: 760px) 90vw, (max-width: 1600px) 45vw, 710px"
+                      sizes={feature || closing
+                        ? "(max-width: 760px) 90vw, (max-width: 1440px) 60vw, 870px"
+                        : "(max-width: 760px) 90vw, (max-width: 1600px) 45vw, 710px"}
                     />
                   )}
                 </div>
               )}
-              <p>{project.description}</p>
-              {project.outcome && (
+              {!portfolio && <p>{project.description}</p>}
+              {!portfolio && project.outcome && (
                 <p className={styles.projectOutcome}>{project.outcome}</p>
               )}
               <button
                 type="button"
+                id={`expand-${project.slug}`}
                 className={styles.projectExpand}
                 aria-label={`${t("Ampliar proyecto")}: ${project.name}`}
                 aria-haspopup="dialog"
-                onClick={(event) => open(project, event.currentTarget)}
+                onClick={() => open(project)}
               >
-                {t("Ampliar proyecto")}
+                <span>{t("Ampliar proyecto")}</span>
                 <Maximize2 size={16} aria-hidden="true" />
               </button>
             </article>
